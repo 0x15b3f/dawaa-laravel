@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PharmacyStock extends Model
 {
+    public const LOW_STOCK_THRESHOLD = 10;
+
     protected $fillable = ['pharmacy_id', 'medicine_id', 'price', 'quantity', 'is_available'];
 
     protected $casts = ['price' => 'decimal:2', 'is_available' => 'boolean'];
@@ -27,6 +29,6 @@ class PharmacyStock extends Model
             return 'out';
         }
 
-        return $this->quantity <= 10 ? 'low' : 'available';
+        return $this->quantity <= self::LOW_STOCK_THRESHOLD ? 'low' : 'available';
     }
 }

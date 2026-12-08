@@ -37,7 +37,7 @@
 <span class="material-symbols-outlined text-[26px]">emergency</span>
 </div>
 <div class="flex flex-col">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">3</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ number_format($pharmacy->orders()->where('status','new')->count()) }}</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant">بحاجة لإجراء عاجل</span>
 </div>
 </div>
@@ -46,7 +46,7 @@
 <span class="material-symbols-outlined text-[26px]">inventory_2</span>
 </div>
 <div class="flex flex-col">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">5</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ number_format($pharmacy->orders()->whereIn('status',['review','preparing'])->count()) }}</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant">قيد التجهيز والتغليف</span>
 </div>
 </div>
@@ -55,7 +55,7 @@
 <span class="material-symbols-outlined text-[26px]">directions_bike</span>
 </div>
 <div class="flex flex-col">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">2</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ number_format($pharmacy->orders()->where('status','ready')->count()) }}</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant">خرجت للتوصيل الفعلي</span>
 </div>
 </div>
@@ -64,294 +64,90 @@
 <span class="material-symbols-outlined text-[26px]">task_alt</span>
 </div>
 <div class="flex flex-col">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">32</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ number_format($deliveredToday) }}</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant">مكتملة ومُسلّمة اليوم</span>
 </div>
 </div>
 </div>
 <!-- Navigation Filter Tabs -->
 <div class="w-full flex items-center overflow-x-auto pb-space-xs gap-space-xs">
-<button class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg font-bold bg-surface-container text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap">
-        الكل (42)
-      </button>
-<button class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg font-bold bg-primary-container text-on-primary shadow-sm whitespace-nowrap flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-on-primary animate-ping"></span>
-        طلبات جديدة بحاجة لاتخاذ إجراء (3)
-      </button>
-<button class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg font-bold bg-surface-container text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap">
-        قيد التجهيز والتغليف (5)
-      </button>
-<button class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg font-bold bg-surface-container text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap">
-        خرج للتوصيل (2)
-      </button>
-<button class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg font-bold bg-surface-container text-on-surface-variant hover:text-on-surface transition-all whitespace-nowrap">
-        مكتملة (32)
-      </button>
+@php($tabBase = 'px-space-md py-space-sm rounded-xl font-label-lg text-label-lg font-bold transition-all whitespace-nowrap')
+@php($tabOff = 'bg-surface-container text-on-surface-variant hover:text-on-surface')
+@php($tabs = [
+    ['key' => null, 'label' => 'الكل', 'count' => $counts['all']],
+    ['key' => 'new', 'label' => 'طلبات جديدة بحاجة لاتخاذ إجراء', 'count' => $counts['new']],
+    ['key' => 'processing', 'label' => 'قيد التجهيز والتغليف', 'count' => $counts['processing']],
+    ['key' => 'ready', 'label' => 'خرج للتوصيل', 'count' => $counts['ready']],
+    ['key' => 'delivered', 'label' => 'مكتملة', 'count' => $counts['delivered']],
+])
+@foreach($tabs as $tab)
+<a class="{{ $tabBase }} {{ $status === $tab['key'] ? 'bg-primary-container text-on-primary shadow-sm' : $tabOff }}" href="{{ route('pharmacy.orders', array_filter(['status' => $tab['key']])) }}">{{ $tab['label'] }} ({{ number_format($tab['count']) }})</a>
+@endforeach
 </div>
 <!-- Interactive Orders Workbench Split Layout -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
-<!-- Left Panel (Order Selection List) - 5 Cols on LG -->
-<div class="lg:col-span-5 flex flex-col gap-space-md">
-<!-- Active Active Order Card (ORD-9304) -->
-<div class="cursor-pointer bg-surface-container-lowest p-space-md rounded-2xl shadow-md transition-all relative overflow-hidden bg-gradient-to-l from-primary/5 via-transparent to-transparent" id="card-9304" onclick="selectOrder('9304')">
-<div class="flex items-start justify-between gap-space-sm mb-space-sm">
-<div class="flex items-center gap-space-xs">
-<span class="font-headline-sm text-headline-sm text-on-surface font-extrabold tracking-tight">#ORD-9304</span>
-<span class="bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-space-sm py-0.5 rounded-lg">قيد التجهيز</span>
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface m-0">طلبات المرضى الواردة</h2>
+@forelse($orders as $order)
+<article class="bg-surface-container-lowest rounded-2xl shadow-sm p-space-md lg:p-space-lg flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-sm text-headline-sm font-bold" dir="ltr">#{{ $order->code }}</span>
+<div class="flex items-center gap-1 font-label-md text-label-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">person</span><span>{{ $order->patient->name }}</span></div>
+<div class="flex items-center gap-1 font-label-md text-label-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">schedule</span><span>{{ dw_date($order->created_at, 'Y-m-d h:i A') }}</span></div>
 </div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">منذ 14 دقيقة</span>
+<span class="px-3 py-1 rounded-full border font-label-sm text-label-sm {{ dw_status_class($order->status) }}">{{ dw_status_label($order->status) }}</span>
 </div>
-<div class="flex items-center gap-space-sm mb-space-sm">
-<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-on-surface text-label-lg shrink-0">
-              أع
-            </div>
-<div class="flex flex-col min-w-0">
-<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">أحمد عبد الله عبد الرحمن</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">استلام ذاتي من الصيدلية</span>
+<div class="flex flex-col gap-1">
+@foreach($order->items as $item)
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant"><span>{{ $item->medicine_name }} × {{ $item->quantity }}</span><span>{{ dw_money($item->line_total) }}</span></div>
+@endforeach
 </div>
-</div>
-<!-- Allergy Safety Badge Warning -->
-<div class="bg-error-container/40 p-space-xs px-space-sm rounded-lg flex items-center gap-space-xs mb-space-sm">
-<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
-<span class="font-label-sm text-label-sm text-primary font-bold">فحص السلامة: حساس للبنسلين (آمن مع الطلب الحالي)</span>
-</div>
-<div class="flex items-center justify-between pt-space-xs text-on-surface-variant font-label-md text-label-md">
-<span>بنادول إكسترا (عبوتان)</span>
-<span class="font-bold text-on-surface">28.00 ج.م</span>
-</div>
-</div>
-<!-- Incoming Unprocessed Order Card (ORD-9305) -->
-<div class="cursor-pointer bg-surface-container-lowest p-space-md rounded-2xl shadow-sm hover:shadow-md transition-all relative" id="card-9305" onclick="selectOrder('9305')">
-<div class="flex items-start justify-between gap-space-sm mb-space-sm">
-<div class="flex items-center gap-space-xs">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">#ORD-9305</span>
-<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm px-space-sm py-0.5 rounded-lg animate-pulse">طلب جديد</span>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">منذ دقيقتين</span>
-</div>
-<div class="flex items-center gap-space-sm mb-space-sm">
-<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-on-surface text-label-lg shrink-0">
-              سم
-            </div>
-<div class="flex flex-col min-w-0">
-<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">سارة محمد المنصور</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">توصيل سريع - حي السلام</span>
+<div class="flex flex-wrap items-center justify-between gap-space-sm border-t border-outline-variant/40 pt-space-sm">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">{{ dw_money($order->total) }}</span>
+<div class="flex flex-wrap items-center gap-2">
+@php($next = ['new' => [['review','قبول للمراجعة'],['rejected','رفض']], 'review' => [['preparing','بدء التجهيز'],['rejected','رفض']], 'preparing' => [['ready','جاهز للصرف'],['rejected','رفض']], 'ready' => [['delivered','تأكيد التسليم']]][$order->status] ?? [])
+@foreach($next as [$value, $label])
+<form method="POST" action="{{ route('pharmacy.orders.status', $order) }}">
+@csrf
+@method('PATCH')
+<input type="hidden" name="status" value="{{ $value }}">
+<button class="px-space-md py-space-xs rounded-lg font-label-lg text-label-lg {{ $value === 'rejected' ? 'bg-rose-50 text-rose-700' : 'bg-primary-container text-on-primary' }}" type="submit">{{ $label }}</button>
+</form>
+@endforeach
+@if(empty($next))
+<span class="font-label-sm text-label-sm text-on-surface-variant">تم إغلاق هذا الطلب</span>
+@endif
 </div>
 </div>
-<div class="bg-surface-container-low p-space-xs px-space-sm rounded-lg flex items-center justify-between mb-space-sm">
-<span class="font-label-sm text-label-sm text-on-surface-variant">فيتامين د3 كبسولات جيلاتينية</span>
-<span class="font-label-sm text-label-sm text-on-surface font-bold">64.00 ج.م</span>
+</article>
+@empty
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-space-lg text-center font-body-md text-on-surface-variant">لا توجد طلبات واردة حالياً.</div>
+@endforelse
+<div>{{ $orders->links() }}</div>
 </div>
-<div class="flex items-center gap-space-xs text-primary-container font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[16px]">pending_actions</span>
-<span>بانتظار تأكيد وتوفر المخزون للصيدلية</span>
-</div>
-</div>
-<!-- Completed Archived Order Card (ORD-9281) -->
-<div class="cursor-pointer bg-surface-container-lowest p-space-md rounded-2xl shadow-sm hover:shadow-md transition-all opacity-85" id="card-9281" onclick="selectOrder('9281')">
-<div class="flex items-start justify-between gap-space-sm mb-space-sm">
-<div class="flex items-center gap-space-xs">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">#ORD-9281</span>
-<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-space-sm py-0.5 rounded-lg">مكتمل ومُسلَّم</span>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">اليوم 10:15 ص</span>
-</div>
-<div class="flex items-center gap-space-sm mb-space-sm">
-<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-on-surface text-label-lg shrink-0">
-              فع
-            </div>
-<div class="flex flex-col min-w-0">
-<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">محمود إبراهيم</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">وصفة طبية معتمدة #RX-4481</span>
-</div>
-</div>
-<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
-<span>أوجمنتين 1 جم (مضاد حيوي)</span>
-<span class="font-bold text-on-surface">58.50 ج.م</span>
-</div>
-</div>
-</div>
-<!-- Right Panel (Interactive Order Action & Patient View) - 7 Cols on LG -->
-<div class="lg:col-span-7 flex flex-col gap-space-md" id="order-details-view">
-<!-- Live Action Card for Active Order #ORD-9304 -->
-<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col gap-space-lg">
-<!-- Top Order Header & Status Bar -->
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pb-space-md bg-surface-container-low p-space-md rounded-xl">
-<div class="flex flex-col">
-<div class="flex items-center gap-space-xs">
-<span class="font-headline-sm text-headline-sm text-on-surface font-black">الطلب #ORD-9304</span>
-<span class="material-symbols-outlined text-primary-container text-[20px]">verified</span>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">مُقدم عبر تطبيق دوائي للمرضى • الدفع مؤكد</span>
-</div>
-<div class="flex items-center gap-space-xs">
-<span class="px-space-md py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-bold flex items-center gap-1">
-<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
-                قيد التجهيز الآن
-              </span>
-</div>
-</div>
-<!-- Patient Information Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-md rounded-xl">
-<span class="font-label-sm text-label-sm text-on-surface-variant">بيانات المريض</span>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">أحمد عبد الله عبد الرحمن</span>
-<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm mt-space-xs">
-<span class="material-symbols-outlined text-[18px]">phone</span>
-<span dir="ltr">0100 123 4567</span>
-</div>
-</div>
-<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-md rounded-xl">
-<span class="font-label-sm text-label-sm text-on-surface-variant">طريقة وتوقيت الاستلام</span>
-<div class="flex items-center gap-space-xs text-primary-container font-bold font-headline-sm text-headline-sm">
-<span class="material-symbols-outlined text-[22px]">store</span>
-<span>استلام ذاتي من الصيدلية</span>
-</div>
-<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm mt-space-xs">
-<span class="material-symbols-outlined text-[18px]">schedule</span>
-<span>موعد وصول المريض التقريبي: 12:45 ظهراً</span>
-</div>
-</div>
-</div>
-<!-- Clinical Allergy Alert Banner -->
-<div class="bg-primary-fixed/30 p-space-md rounded-xl flex items-start gap-space-sm">
-<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]">health_and_safety</span>
-</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md text-primary font-bold">سجل الحساسية والتعارض الدوائي للمريض</span>
-<p class="font-body-sm text-body-sm text-on-surface">
-                المريض مسجل لديه حساسية مسبقة من عائلة <span class="font-bold underline">البنسلين (Penicillin Allergy)</span>. تم فحص تركيبة الباراسيتامول المكونة لدواء بنادول إكسترا، وتأكد خلوه التام من أي تعارض تحسسي.
-              </p>
-</div>
-</div>
-<!-- Medication Items Breakdown -->
-<div class="flex flex-col gap-space-sm">
-<span class="font-label-lg text-label-lg text-on-surface font-bold">الأدوية المعتمدة في هذا الطلب</span>
-<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-xl">
-<div class="flex items-center gap-space-md">
-<div class="w-14 h-14 rounded-xl bg-surface-container-lowest overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
-<img class="w-full h-full object-cover" data-alt="A clean pharmaceutical pack of Panadol Extra red box on a pure soft white background with warm medical lighting and high clinical clarity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKdGzsd1GZO1moDyzJku9zJwr9yhr7R8zddE7yGCFkoGrSI06nY5aYpsFpBSYQPG45SS83kkASqcit7VFJIRRbVuk0ixvQ_CZkc2xbbK1RM83GBdAHVdsZYUJdzm3enbnSwzeNtOu72EpG9TBnBdhV9MbGkVON_ddish5skygzf2R-rMFy15hQFcrv2oly8QUvBv-GrDw3AtzwtZ5IsOYwIrTcynEJItsazXWT0Gjh"/>
-</div>
-<div class="flex flex-col">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">بنادول إكسترا 500 ملغ (Panadol Extra)</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">التركيبة: باراسيتامول 500 ملغ + كافيين 65 ملغ • عبوتان (14 قرص لكل عبوة)</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">رمز الدواء المعتمد هيئة الدواء المصرية: #MED-94028</span>
-</div>
-</div>
-<div class="flex flex-col items-end">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">28.00 ج.م</span>
-<span class="font-label-sm text-label-sm text-emerald-700 font-semibold">مدفوع إلكترونياً (مدى)</span>
-</div>
-</div>
-</div>
-<!-- Interactive Action Buttons for Pharmacist -->
-<div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-xl">
-<span class="font-label-md text-label-md text-on-surface font-bold">تحديث حالة الطلب السريرية (ينعكس فوراً للمريض):</span>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
-<button class="flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-xl font-label-lg text-label-lg font-bold bg-primary-container text-on-primary hover:bg-secondary transition-all shadow-sm" onclick="notifyPatient('جاهز للاستلام')" type="button">
-<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
-                جاهز للاستلام الفوري
-              </button>
-<button class="flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-xl font-label-lg text-label-lg font-bold bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="notifyPatient('تم التسليم')" type="button">
-<span class="material-symbols-outlined text-[20px]">check_circle</span>
-                تم تسليم الدواء للمريض
-              </button>
-<button class="flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-xl font-label-lg text-label-lg font-bold bg-error-container text-on-error-container hover:bg-error/20 transition-all" onclick="notifyPatient('إلغاء الطلب')" type="button">
-<span class="material-symbols-outlined text-[20px]">cancel</span>
-                إلغاء الطلب
-              </button>
-</div>
-<!-- Pharmacist Notes to Patient Input -->
-<div class="flex flex-col gap-space-xs mt-space-sm">
-<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between" for="pharmacist-note">
-<span>إضافة إرشادات أو ملاحظات الصيدلي للمريض</span>
-<span class="text-on-surface-variant font-label-sm text-label-sm">تظهر في بطاقة الدواء للمريض</span>
-</label>
-<div class="flex gap-space-xs">
-<input class="flex-1 bg-surface-container-lowest px-space-md py-space-sm rounded-xl text-on-surface font-body-sm text-body-sm outline-none focus:ring-2 focus:ring-primary-container/20" id="pharmacist-note" placeholder="مثال: يرجى تناول حبة بعد الأكل وتجنب شرب القهوة مع الدواء..." type="text"/>
-<button class="px-space-md py-space-sm bg-surface-container text-on-surface font-label-md text-label-md font-bold rounded-xl hover:bg-surface-container-high transition-colors" onclick="sendPharmacistNote()" type="button">
-                  إرسال للمريض
-                </button>
-</div>
-</div>
-</div>
-<!-- Live Audit Log & Patient Synchronization Sync Line -->
-<div class="flex flex-col gap-space-xs border-t pt-space-md border-surface-container">
+<aside class="lg:col-span-4 flex flex-col gap-space-md">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface m-0">الوصفات الطبية الواردة</h2>
+@forelse($prescriptions as $rx)
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-space-md flex flex-col gap-space-xs">
 <div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-on-surface font-bold">سجل حركة الوصفة والمزامنة مع واجهة المريض:</span>
-<span class="font-label-sm text-label-sm text-emerald-700 flex items-center gap-1">
-<span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                قناة الاتصال اللحظي WebSockets نشطة
-              </span>
+<span class="font-label-lg text-label-lg font-bold" dir="ltr">{{ $rx->code }}</span>
+<span class="px-2 py-1 rounded-full border font-label-sm text-label-sm {{ dw_status_class($rx->status) }}">{{ dw_status_label($rx->status) }}</span>
 </div>
-<div class="flex flex-col gap-space-xs mt-space-xs font-body-sm text-body-sm text-on-surface-variant">
-<div class="flex items-center justify-between">
-<span class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary-container text-[16px]">done</span>
-                  تم استلام الطلب والتحقق المالي من بوابة الدفع الإلكتروني
-                </span>
-<span class="font-label-sm text-label-sm">11:58 ص</span>
+<div class="font-body-sm text-body-sm text-on-surface">{{ $rx->patient->name }} · {{ $rx->doctor->name }}</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">{{ $rx->diagnosis }}</div>
+@foreach($rx->items as $item)
+<div class="font-body-sm text-body-sm text-on-surface-variant">- {{ $item->medicine_name }} · {{ $item->dose }} · {{ $item->duration }}</div>
+@endforeach
 </div>
-<div class="flex items-center justify-between">
-<span class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary-container text-[16px]">done</span>
-                  تم الفحص التلقائي للحساسية وتطابق الوصفة الطبية
-                </span>
-<span class="font-label-sm text-label-sm">12:00 م</span>
-</div>
-<div class="flex items-center justify-between text-primary font-semibold">
-<span class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[16px]">sync</span>
-                  بدء تجهيز العبوة وتأكيد رقم التشغيلة هيئة الدواء المصرية بواسطة الصيدلي المناوب
-                </span>
-<span class="font-label-sm text-label-sm">12:05 م (الآن)</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Feedback Flash Notification Container -->
-<div class="hidden bg-surface-container-high text-on-surface p-space-md rounded-xl shadow-md flex items-center justify-between transition-all" id="sync-toast">
-<div class="flex items-center gap-space-sm">
-<span class="material-symbols-outlined text-primary-container text-[24px]">cloud_done</span>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold" id="toast-title">تم التحديث بنجاح</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant" id="toast-desc">تم إشعار المريض فورياً وتحديث حالة التتبع لديه.</span>
-</div>
-</div>
-<button class="p-space-xs rounded-lg text-on-surface-variant hover:text-on-surface" onclick="document.getElementById('sync-toast').classList.add('hidden')">
-<span class="material-symbols-outlined text-[18px]">close</span>
-</button>
-</div>
-</div>
-</div>
+@empty
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-space-md text-center font-body-sm text-on-surface-variant">لا توجد وصفات واردة.</div>
+@endforelse
+</aside>
+</div>>
 </div>
 </div>
 <script>
-  function selectOrder(orderId) {
-    // Visual toggle for order selection
-    ['9304', '9305', '9281'].forEach(id => {
-      const el = document.getElementById('card-' + id);
-      if (el) {
-        if (id === orderId) {
-          el.classList.add('shadow-md', 'bg-gradient-to-l', 'from-primary/5', 'via-transparent', 'to-transparent');
-          el.classList.remove('opacity-85');
-        } else {
-          el.classList.remove('shadow-md', 'bg-gradient-to-l', 'from-primary/5', 'via-transparent', 'to-transparent');
-          el.classList.add('opacity-85');
-        }
-      }
-    });
-
-    if (orderId === '9305') {
-      showToast('عرض تفاصيل الطلب #ORD-9305', 'المريضة سارة محمد المنصور - طلب جديد يتطلب القبول');
-    } else if (orderId === '9281') {
-      showToast('عرض تفاصيل الطلب #ORD-9281', 'المريض محمود إبراهيم - طلب مكتمل ومؤرشف');
-    } else {
-      showToast('الطلب النشط #ORD-9304', 'أحمد عبد الله عبد الرحمن - قيد التجهيز والتغليف');
-    }
-  }
-
   function notifyPatient(statusName) {
     showToast('تم تحديث حالة الطلب إلى: ' + statusName, 'تم إرسال إشعار فوري لهاتف المريض وتم تحديث شاشة التتبع لديه.');
   }

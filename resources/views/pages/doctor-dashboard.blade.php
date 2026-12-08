@@ -62,7 +62,7 @@
 </div>
 </div>
 <div>
-<div class="font-display-lg text-display-lg text-on-surface font-extrabold leading-none">142</div>
+<div class="font-display-lg text-display-lg text-on-surface font-extrabold leading-none">{{ number_format($totalPatients) }}</div>
 <p class="font-label-sm text-label-sm text-emerald-700 mt-space-xs flex items-center gap-space-xs font-semibold">
 <span class="material-symbols-outlined text-[16px]">trending_up</span>
 <span>متابعة نشطة تحت الإشراف المباشر</span>
@@ -78,7 +78,7 @@
 </div>
 </div>
 <div>
-<div class="font-display-lg text-display-lg text-on-surface font-extrabold leading-none">28</div>
+<div class="font-display-lg text-display-lg text-on-surface font-extrabold leading-none">{{ number_format(auth()->user()->prescriptionsAsDoctor()->count()) }}</div>
 <p class="font-label-sm text-label-sm text-on-surface-variant mt-space-xs flex items-center gap-space-xs">
 <span class="material-symbols-outlined text-[16px]">check_circle</span>
 <span>وصفات دوائية رقمية موثقة</span>
@@ -94,7 +94,7 @@
 </div>
 </div>
 <div>
-<div class="font-display-lg text-display-lg text-on-surface font-extrabold leading-none">5</div>
+<div class="font-display-lg text-display-lg text-on-surface font-extrabold leading-none">{{ number_format(auth()->user()->prescriptionsAsDoctor()->where('status', 'sent')->count()) }}</div>
 <p class="font-label-sm text-label-sm text-amber-800 mt-space-xs flex items-center gap-space-xs font-semibold">
 <span class="material-symbols-outlined text-[16px]">schedule</span>
 <span>حالات بحاجة لتدقيق مخبري فوري</span>
@@ -110,7 +110,7 @@
 </div>
 </div>
 <div>
-<div class="font-display-lg text-display-lg text-primary font-extrabold leading-none">2</div>
+<div class="font-display-lg text-display-lg text-primary font-extrabold leading-none">{{ number_format(\App\Models\Medicine::count()) }}</div>
 <p class="font-label-sm text-label-sm text-primary mt-space-xs flex items-center gap-space-xs font-semibold">
 <span class="material-symbols-outlined text-[16px]">warning</span>
 <span>تنبيه حول تعارض وتوافق دوائي</span>

@@ -117,7 +117,7 @@
 <!-- Brand Header -->
 <div class="flex flex-col items-center text-center mb-space-lg">
 <div class="w-20 h-20 mb-space-md rounded-2xl bg-surface-container-low flex items-center justify-center p-space-xs shadow-sm">
-<img alt="شعار دوائي" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA31-B_woJRnOy7C7Zy_9lqkILwhRrcC1t5vEizfRqjBLB62zXaaroBIvqygI_Ruu5b6NbS5sULujkAmBzX-d_RdtV_NI2V4ec-UJVDGhyMeLJS0EyhFipgTBo1T72ulhxJAeIObFSTEtkPDA7P_Ih0B78X-qBejcMTjoxNBiqMXt8ZbqdNpP-aDH4--DWeGE9NQc0C9ZR0ZSsspYL2pMfUdHfRVCXd9pk9A-Qc2JnC"/>
+<img alt="شعار دوائي" class="w-full h-full object-contain" src="{{ asset('assets/dawaa-logo.svg') }}"/>
 </div>
 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container/40 text-primary font-label-md text-label-md mb-space-xs">
 <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>

@@ -227,7 +227,7 @@
 </div>
 <!-- Visual Health Tip Image Card -->
 <div class="relative rounded-xl overflow-hidden shadow-sm group">
-<div class="bg-cover bg-center w-full h-44 transition-transform duration-500 group-hover:scale-105" data-alt="A modern pharmaceutical consultation desk with clean medicinal bottles, stethoscope, soft ambient light, warm clinical aesthetic with deep crimson accents" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMbgsBD1IbjXvpm4ltFyf2RAvRuWvVuGATFtKwSC9F8Pj0C3rwXJKOH_qR9Vfa_8nSjtZYChqHaqFw2D831Xac1HudjTOBBlzo-bOGjUjkwNlyGETO6zVYvecmQMlGGYfCQ6RfWNy5Z5wPTmo5pxg25rIiHbOG6XOPVL3fHSc65Es1STtEsAhzf97Ao_p0kb-ISwg-NeDgVHEHp8GqpF1lDGvga_yT7WD87S8hsK67')"></div>
+<div class="bg-cover bg-center w-full h-44 transition-transform duration-500 group-hover:scale-105" data-alt="A modern pharmaceutical consultation desk with clean medicinal bottles, stethoscope, soft ambient light, warm clinical aesthetic with deep crimson accents" style="background-image: url('{{ asset('assets/photo-placeholder.svg') }}')"></div>
 <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/50 to-transparent p-space-md flex flex-col justify-end text-inverse-on-surface">
 <span class="font-label-sm text-label-sm text-primary-fixed-dim font-bold mb-1">نصيحة دوائي الموثوقة</span>
 <p class="font-body-sm text-body-sm m-0 leading-snug">

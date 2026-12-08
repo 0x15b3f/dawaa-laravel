@@ -15,7 +15,7 @@
 <div class="space-y-3">
 <div class="flex items-center gap-2">
 <span class="inline-flex items-center px-3 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed">
-              كود المنشأة: NH-4902
+              كود المنشأة: <span dir="ltr">{{ $pharmacist->license_no ?: ($pharmacy->id ? 'DW-PH-' . $pharmacy->id : '—') }}</span>
             </span>
 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant">
 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -59,11 +59,11 @@
 </div>
 <div class="mt-4 flex items-baseline justify-between">
 <div class="flex items-baseline gap-2">
-<span class="font-display-lg text-display-lg text-on-surface font-extrabold">840</span>
+<span class="font-display-lg text-display-lg text-on-surface font-extrabold">{{ number_format($stockCount) }}</span>
 <span class="font-body-sm text-body-sm text-on-surface-variant">صنف معتمد</span>
 </div>
 <span class="font-label-sm text-label-sm text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">trending_up</span> +12 هذا الشهر
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +{{ number_format($medsThisMonth) }} هذا الشهر
           </span>
 </div>
 </div>
@@ -79,7 +79,7 @@
 </div>
 <div class="mt-4 flex items-baseline justify-between">
 <div class="flex items-baseline gap-2">
-<span class="font-display-lg text-display-lg text-secondary font-extrabold">3</span>
+<span class="font-display-lg text-display-lg text-secondary font-extrabold">{{ number_format($newOrders) }}</span>
 <span class="font-body-sm text-body-sm text-on-surface-variant">طلبات عاجلة</span>
 </div>
 <span class="font-label-sm text-label-sm text-on-secondary-container bg-secondary-container px-2.5 py-1 rounded-md font-bold">
@@ -97,7 +97,7 @@
 </div>
 <div class="mt-4 flex items-baseline justify-between">
 <div class="flex items-baseline gap-2">
-<span class="font-display-lg text-display-lg text-on-surface font-extrabold">5</span>
+<span class="font-display-lg text-display-lg text-on-surface font-extrabold">{{ number_format($pharmacy->orders()->whereIn('status', ['review','preparing'])->count()) }}</span>
 <span class="font-body-sm text-body-sm text-on-surface-variant">طلبات جارية</span>
 </div>
 <span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-md">
@@ -115,11 +115,11 @@
 </div>
 <div class="mt-4 flex items-baseline justify-between">
 <div class="flex items-baseline gap-2">
-<span class="font-display-lg text-display-lg text-on-surface font-extrabold">32</span>
+<span class="font-display-lg text-display-lg text-on-surface font-extrabold">{{ number_format($deliveredToday) }}</span>
 <span class="font-body-sm text-body-sm text-on-surface-variant">طلب مسلم</span>
 </div>
 <span class="font-label-sm text-label-sm text-emerald-800 bg-emerald-100/70 px-2.5 py-1 rounded-md font-semibold">
-            100% نسبة الإنجاز
+            {{ $completionRate }}% نسبة الإنجاز
           </span>
 </div>
 </div>
@@ -146,207 +146,78 @@
 </div>
 <!-- Orders List Container -->
 <div class="space-y-4">
-<!-- Order 1: ORD-9305 (New Action Required) -->
-<div class="bg-surface-container-low rounded-xl p-5 hover:shadow-sm transition-all space-y-4" id="order-9305">
+@forelse($incoming as $order)
+<div class="bg-surface-container-low rounded-xl p-5 hover:shadow-sm transition-all space-y-4" id="order-{{ $order->id }}">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3">
 <div class="flex items-center gap-3">
-<span class="px-2.5 py-1 rounded-lg bg-surface-container-highest font-mono font-label-md text-label-md text-on-surface">
-                    #ORD-9305
-                  </span>
-<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-label-sm bg-secondary-container text-on-secondary-container font-semibold animate-pulse">
-<span class="material-symbols-outlined text-[14px]">fiber_new</span>
-                    جديد بحاجة لقبول
-                  </span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-highest font-mono font-label-md text-label-md text-on-surface" dir="ltr">#{{ $order->code }}</span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-label-sm {{ dw_status_class($order->status) }} font-semibold">{{ dw_status_label($order->status) }}</span>
 </div>
 <div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
 <span class="material-symbols-outlined text-[16px]">schedule</span>
-                  منذ 8 دقائق
-                </div>
+{{ dw_date($order->created_at, 'Y-m-d h:i A') }}
+</div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-1">
 <div class="space-y-0.5">
 <span class="font-label-sm text-label-sm text-on-surface-variant">اسم المريض</span>
 <div class="flex items-center gap-2">
-<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-on-surface text-label-sm">
-                      س
-                    </div>
-<span class="font-label-lg text-label-lg text-on-surface font-bold">سارة محمد المنصور</span>
+<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-on-surface text-label-sm">{{ mb_substr($order->patient->name, 0, 1) }}</div>
+<span class="font-label-lg text-label-lg text-on-surface font-bold">{{ $order->patient->name }}</span>
 </div>
 </div>
 <div class="space-y-0.5">
 <span class="font-label-sm text-label-sm text-on-surface-variant">الدواء المطلوب والكمية</span>
+@foreach($order->items as $item)
 <p class="font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-1.5">
 <span class="material-symbols-outlined text-primary text-[18px]">pill</span>
-                    فيتامين د3 (50,000 وحدة)
-                  </p>
+{{ $item->medicine_name }} ({{ $item->quantity }})
+</p>
+@endforeach
 </div>
 <div class="space-y-0.5">
 <span class="font-label-sm text-label-sm text-on-surface-variant">الإجمالي &amp; الاستلام</span>
 <div class="flex items-center justify-between md:justify-start md:gap-3">
-<span class="font-label-lg text-label-lg text-primary font-bold">64.00 ج.م</span>
+<span class="font-label-lg text-label-lg text-primary font-bold">{{ dw_money($order->total) }}</span>
 <span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
 <span class="material-symbols-outlined text-[14px]">local_shipping</span>
-                      توصيل منزلي
-                    </span>
+{{ $order->fulfillment === 'delivery' ? 'توصيل منزلي' : 'استلام من الصيدلية' }}
+</span>
 </div>
 </div>
 </div>
 <div class="pt-3 flex flex-wrap items-center justify-end gap-2.5">
-<button class="px-4 py-2 rounded-lg bg-surface-container text-error hover:bg-error-container hover:text-on-error-container font-label-md text-label-md transition-colors" onclick="rejectOrder('9305')" type="button">
-                  رفض
-                </button>
-<button class="px-5 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md transition-colors flex items-center gap-1.5 shadow-sm" onclick="acceptOrder('9305')" type="button">
-<span class="material-symbols-outlined text-[18px]">check_circle</span>
-                  قبول الطلب والبدء
-                </button>
+<a class="px-4 py-2 rounded-lg bg-surface-container-highest text-on-surface hover:bg-primary-container hover:text-on-primary font-label-md text-label-md transition-colors flex items-center gap-1.5" href="{{ route('pharmacy.orders') }}">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+عرض الطلب وتحديث حالته
+</a>
 </div>
 </div>
-<!-- Order 2: ORD-9304 (In Preparation) -->
-<div class="bg-surface-container-low rounded-xl p-5 hover:shadow-sm transition-all space-y-4" id="order-9304">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3">
-<div class="flex items-center gap-3">
-<span class="px-2.5 py-1 rounded-lg bg-surface-container-highest font-mono font-label-md text-label-md text-on-surface">
-                    #ORD-9304
-                  </span>
-<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-label-sm bg-amber-100 text-amber-900 font-semibold">
-<span class="material-symbols-outlined text-[14px]">precision_manufacturing</span>
-                    قيد التجهيز
-                  </span>
-</div>
-<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[16px]">schedule</span>
-                  منذ 24 دقيقة
-                </div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-1">
-<div class="space-y-0.5">
-<span class="font-label-sm text-label-sm text-on-surface-variant">اسم المريض</span>
-<div class="flex items-center gap-2">
-<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-on-surface text-label-sm">
-                      أ
-                    </div>
-<span class="font-label-lg text-label-lg text-on-surface font-bold">أحمد عبد الله عبد الرحمن</span>
+@empty
+<div class="p-5 rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">لا توجد طلبات واردة لهذه الصيدلية بعد.</div>
+@endforelse
 </div>
 </div>
-<div class="space-y-0.5">
-<span class="font-label-sm text-label-sm text-on-surface-variant">الدواء المطلوب والكمية</span>
-<p class="font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-1.5">
-<span class="material-symbols-outlined text-primary text-[18px]">pill</span>
-                    بنادول إكسترا 500 ملغ (2 علبة)
-                  </p>
-</div>
-<div class="space-y-0.5">
-<span class="font-label-sm text-label-sm text-on-surface-variant">الإجمالي &amp; الاستلام</span>
-<div class="flex items-center justify-between md:justify-start md:gap-3">
-<span class="font-label-lg text-label-lg text-primary font-bold">28.00 ج.م</span>
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
-<span class="material-symbols-outlined text-[14px]">store</span>
-                      استلام من الصيدلية
-                    </span>
-</div>
-</div>
-</div>
-<div class="pt-3 flex flex-wrap items-center justify-between gap-2.5">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-amber-500"></span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">جاهزية التغليف الطبي: 80%</span>
-</div>
-<div class="flex items-center gap-2">
-<button class="px-4 py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" onclick="openOrderDetails('9304')" type="button">
-                    عرض التفاصيل
-                  </button>
-<button class="px-4 py-2 rounded-lg bg-surface-container-highest text-on-surface hover:bg-primary-container hover:text-on-primary font-label-md text-label-md transition-colors flex items-center gap-1.5" onclick="updateOrderStatus('9304')" type="button">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-                    تحديث الحالة (جاهز للاستلام)
-                  </button>
-</div>
-</div>
-</div>
-<!-- Order 3: ORD-9281 (Delivered) -->
-<div class="bg-surface-container-low/70 rounded-xl p-5 hover:shadow-sm transition-all space-y-4 opacity-90" id="order-9281">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3">
-<div class="flex items-center gap-3">
-<span class="px-2.5 py-1 rounded-lg bg-surface-container font-mono font-label-md text-label-md text-on-surface">
-                    #ORD-9281
-                  </span>
-<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-label-sm font-label-sm bg-emerald-100 text-emerald-900 font-semibold">
-<span class="material-symbols-outlined text-[14px]">done_all</span>
-                    مكتمل وتم التوصيل
-                  </span>
-</div>
-<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[16px]">schedule</span>
-                  اليوم، 11:20 ص
-                </div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-1">
-<div class="space-y-0.5">
-<span class="font-label-sm text-label-sm text-on-surface-variant">اسم المريض</span>
-<div class="flex items-center gap-2">
-<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-on-surface text-label-sm">
-                      ف
-                    </div>
-<span class="font-label-lg text-label-lg text-on-surface font-bold">محمود عبد العزيز إبراهيم</span>
-</div>
-</div>
-<div class="space-y-0.5">
-<span class="font-label-sm text-label-sm text-on-surface-variant">الدواء المطلوب والكمية</span>
-<p class="font-body-sm text-body-sm text-on-surface font-semibold flex items-center gap-1.5">
-<span class="material-symbols-outlined text-primary text-[18px]">pill</span>
-                    أوجمنتين 1 جم
-                  </p>
-</div>
-<div class="space-y-0.5">
-<span class="font-label-sm text-label-sm text-on-surface-variant">الإجمالي &amp; الاستلام</span>
-<div class="flex items-center justify-between md:justify-start md:gap-3">
-<span class="font-label-lg text-label-lg text-on-surface font-bold">66.70 ج.م</span>
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
-<span class="material-symbols-outlined text-[14px]">local_shipping</span>
-                      توصيل منزلي
-                    </span>
-</div>
-</div>
-</div>
-<div class="pt-2 flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
-<span class="flex items-center gap-1 text-emerald-800">
-<span class="material-symbols-outlined text-[16px]">check_circle</span>
-                  تم التحقق من مطابقة الوصفة وصرفها بنجاح
-                </span>
-<button class="text-primary hover:underline font-label-md text-label-md" onclick="openOrderDetails('9281')" type="button">
-                  عرض السجل والأرشفة
-                </button>
-</div>
-</div>
-</div>
-</div>
-<!-- Weekly Dispatch Visual Overview (Inline Chart) -->
 <div class="bg-surface-container-lowest rounded-2xl shadow-sm p-6 sm:p-7 space-y-4">
 <div class="flex items-center justify-between">
 <div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">معدل صرف وتجهيز الوصفات (خلال الأسبوع)</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">متوسط سرعة الصرف: 14 دقيقة لكل طلب</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">طلبات الصيدلية خلال الأسبوع</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">{{ $avgPrep ? 'متوسط زمن التجهيز حتى التسليم: ' . $avgPrep . ' دقيقة لكل طلب' : 'لا توجد طلبات مكتملة لحساب متوسط التجهيز بعد' }}</p>
 </div>
-<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">
-              آخر 7 أيام
-            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">آخر 7 أيام</span>
 </div>
-<div class="pt-4">
-<svg class="w-full h-36" fill="none" preserveaspectratio="none" viewbox="0 0 500 120">
-<path class="fill-primary-fixed/25" d="M0 100 Q 80 80, 160 50 T 320 30 T 500 15 L 500 120 L 0 120 Z"></path>
-<path class="stroke-primary-container" d="M0 100 Q 80 80, 160 50 T 320 30 T 500 15" fill="none" stroke-linecap="round" stroke-width="3"></path>
-<circle class="fill-primary-container" cx="160" cy="50" r="4"></circle>
-<circle class="fill-primary-container" cx="320" cy="30" r="4"></circle>
-<circle class="fill-primary" cx="500" cy="15" r="5"></circle>
-</svg>
-<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant mt-2 px-1">
-<span>السبت</span>
-<span>الأحد</span>
-<span>الإثنين</span>
-<span>الثلاثاء</span>
-<span>الأربعاء</span>
-<span>الخميس</span>
-<span class="text-primary font-bold">اليوم (الجمعة)</span>
+<div class="pt-4 flex items-end justify-between gap-3 h-36">
+@foreach($week as $day)
+<div class="flex-1 h-full flex flex-col items-center justify-end gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">{{ number_format($day['count']) }}</span>
+<div class="w-full rounded-t-lg bg-primary-container" style="height: {{ max(4, (int) round($day['count'] / $weekMax * 100)) }}%"></div>
 </div>
+@endforeach
+</div>
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant px-1">
+@foreach($week as $day)
+<span class="{{ $loop->last ? 'text-primary font-bold' : '' }}">{{ $day['label'] }}</span>
+@endforeach
 </div>
 </div>
 </div>
@@ -368,88 +239,36 @@
               طلب توريد جماعي
             </button>
 </div>
-<!-- Alert Item 1: Omeprazole -->
+@forelse($lowStock as $stock)
+@php($pct = min(100, (int) round($stock->quantity / $lowStockThreshold * 100)))
 <div class="p-3.5 rounded-xl bg-surface-container-low space-y-3">
 <div class="flex items-start justify-between">
 <div>
-<h4 class="font-label-lg text-label-lg text-on-surface font-bold">أوميبرازول 20 ملغ</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">مضاد لحموضة المعدة</p>
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold">{{ $stock->medicine->name_ar }}</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">{{ $stock->medicine->category ?: $stock->medicine->form }}</p>
 </div>
-<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed font-bold">
-                متبقي 4 علب
-              </span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm {{ $stock->quantity <= 0 ? 'bg-secondary text-on-secondary' : 'bg-amber-100 text-amber-900' }} font-bold">متبقي {{ number_format($stock->quantity) }} علبة</span>
 </div>
 <div class="space-y-1">
 <div class="flex justify-between text-label-sm font-label-sm">
-<span class="text-on-surface-variant">حد إعادة الطلب الأدنى (10 علب)</span>
-<span class="text-secondary font-bold">40%</span>
+<span class="text-on-surface-variant">حد التنبيه الأدنى ({{ $lowStockThreshold }} علب)</span>
+<span class="{{ $stock->quantity <= 0 ? 'text-secondary' : 'text-amber-800' }} font-bold">{{ $pct }}%</span>
 </div>
 <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
-<div class="h-full bg-secondary rounded-full" style="width: 40%"></div>
-</div>
-</div>
-<div class="flex items-center justify-end">
-<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface hover:bg-primary-container hover:text-on-primary font-label-sm text-label-sm transition-colors" onclick="updateSingleStock('أوميبرازول 20 ملغ')" type="button">
-                تحديث الكمية
-              </button>
-</div>
-</div>
-<!-- Alert Item 2: Panadol Extra -->
-<div class="p-3.5 rounded-xl bg-surface-container-low space-y-3">
-<div class="flex items-start justify-between">
-<div>
-<h4 class="font-label-lg text-label-lg text-on-surface font-bold">بنادول إكسترا</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">مسكن للألم وخافض للحرارة</p>
-</div>
-<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-amber-100 text-amber-900 font-bold">
-                متبقي 6 علب
-              </span>
-</div>
-<div class="space-y-1">
-<div class="flex justify-between text-label-sm font-label-sm">
-<span class="text-on-surface-variant">حد إعادة الطلب الأدنى (15 علبة)</span>
-<span class="text-amber-800 font-bold">40%</span>
-</div>
-<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
-<div class="h-full bg-amber-500 rounded-full" style="width: 40%"></div>
-</div>
-</div>
-<div class="flex items-center justify-end">
-<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface hover:bg-primary-container hover:text-on-primary font-label-sm text-label-sm transition-colors" onclick="updateSingleStock('بنادول إكسترا')" type="button">
-                تحديث الكمية
-              </button>
-</div>
-</div>
-<!-- Alert Item 3: Cofedex Syrup (Out of stock) -->
-<div class="p-3.5 rounded-xl bg-secondary-fixed/30 space-y-3">
-<div class="flex items-start justify-between">
-<div>
-<h4 class="font-label-lg text-label-lg text-on-surface font-bold">شراب كوفيديكس</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">مهدئ للسعال وطارد للبلغم</p>
-</div>
-<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-secondary text-on-secondary font-bold">
-                نفد المخزون (0)
-              </span>
-</div>
-<div class="space-y-1">
-<div class="flex justify-between text-label-sm font-label-sm">
-<span class="text-secondary font-bold">نفد بالكامل من الرفوف</span>
-<span class="text-secondary font-bold">0%</span>
-</div>
-<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
-<div class="h-full bg-secondary rounded-full" style="width: 0%"></div>
+<div class="h-full {{ $stock->quantity <= 0 ? 'bg-secondary' : 'bg-amber-500' }} rounded-full" style="width: {{ $pct }}%"></div>
 </div>
 </div>
 <div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">error</span>
-                يتطلب شحنة فورية
-              </span>
-<button class="px-3 py-1.5 rounded-lg bg-secondary text-on-secondary hover:bg-primary font-label-sm text-label-sm transition-colors shadow-sm" onclick="updateSingleStock('شراب كوفيديكس')" type="button">
-                تحديث الكمية
-              </button>
+<span class="font-label-sm text-label-sm {{ $stock->quantity <= 0 ? 'text-secondary' : 'text-on-surface-variant' }} flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">{{ $stock->quantity <= 0 ? 'error' : 'inventory' }}</span>
+{{ $stock->quantity <= 0 ? 'نفد المخزون' : 'يحتاج إعادة توريد' }}
+</span>
+<a class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface hover:bg-primary-container hover:text-on-primary font-label-sm text-label-sm transition-colors" href="{{ route('pharmacy.inventory') }}">تحديث الكمية</a>
 </div>
 </div>
+@empty
+<div class="p-4 rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">كل الأصناف أعلى من حد التنبيه ({{ $lowStockThreshold }} علب).</div>
+@endforelse
 </div>
 <!-- Duty Pharmacist Card -->
 <div class="bg-surface-container-lowest rounded-2xl shadow-sm p-6 space-y-5">
@@ -462,25 +281,25 @@
 </div>
 <div class="flex items-center gap-4">
 <div class="relative">
-<img class="w-16 h-16 rounded-2xl object-cover shadow-sm bg-surface-container" data-alt="Professional Arabic female clinical pharmacist wearing white medical lab coat with stethoscope, smiling with confidence in modern bright pharmacy background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbbzdUqGckKUo5JtUu8YA_z_-2LYRGm1vOhqVZ5gu8AQ1C-45KY41kjZFkGBfwOMAlbMbRqlK5dy7oOVJ0YwdVQhKIVTRsBxc_sxua3v3q9k0kTvAmYwDaN2GBawi4RIIRMaMrhD6x9G7MWx0cZV0XCLB2uVuRicTInVSpkmm_Yle1AT5pYQuj3eJufWKaRtvDtYL4SjLHb9cedb-z5K3AgxjslLrEdG6TN3D7esIc"/>
+<img class="w-16 h-16 rounded-2xl object-cover shadow-sm bg-surface-container" data-alt="Professional Arabic female clinical pharmacist wearing white medical lab coat with stethoscope, smiling with confidence in modern bright pharmacy background" src="{{ asset('assets/photo-placeholder.svg') }}"/>
 <span class="absolute -bottom-1 -left-1 w-4 h-4 bg-emerald-500 rounded-full ring-2 ring-surface-container-lowest flex items-center justify-center text-white">
 <span class="material-symbols-outlined text-[10px]">check</span>
 </span>
 </div>
 <div class="space-y-0.5">
-<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">د. نورهان الشريف</h4>
-<p class="font-body-sm text-body-sm text-primary font-semibold">صيدلي سريري معتمد (هيئة الدواء المصرية)</p>
-<p class="font-label-sm text-label-sm text-on-surface-variant">رخصة مهنية: #PH-98240-SA</p>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ $pharmacist->name }}</h4>
+<p class="font-body-sm text-body-sm text-primary font-semibold">الحساب المسؤول عن {{ $pharmacy->name }}</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">رخصة مهنية: <span dir="ltr">#{{ $pharmacist->license_no ?: '—' }}</span></p>
 </div>
 </div>
 <div class="bg-surface-container-low rounded-xl p-3 space-y-2 font-body-sm text-body-sm text-on-surface-variant">
 <div class="flex items-center justify-between">
-<span>فترة المناوبة:</span>
-<span class="font-semibold text-on-surface">الفترة الصباحية (08:00 ص - 04:00 م)</span>
+<span>آخر دخول للحساب:</span>
+<span class="font-semibold text-on-surface">{{ $pharmacist->last_login_at ? dw_date($pharmacist->last_login_at, 'Y-m-d h:i A') : 'أول جلسة' }}</span>
 </div>
 <div class="flex items-center justify-between">
 <span>الوصفات المعتمدة اليوم:</span>
-<span class="font-bold text-primary">28 وصفة</span>
+<span class="font-bold text-primary">{{ number_format($prescriptionsToday) }} وصفة</span>
 </div>
 </div>
 <div class="pt-1 flex gap-2">
@@ -496,33 +315,25 @@
 <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">معلومات الفرع والتشغيل</h3>
 <span class="material-symbols-outlined text-on-surface-variant text-[20px]">storefront</span>
 </div>
-<div class="w-full h-32 rounded-xl bg-cover bg-center overflow-hidden shadow-inner relative flex items-end p-3" data-location="Takhassusi Branch, Mansoura, Egypt" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDR-_KiiMoxiwjxXMDqxwEjXuzF_sB3OWXhvhx6Wcya2sRgxfiIL4ordYJ3FaNkZJoYdIQ4PrJxosrVOJmnn2wOF56GfGbEyyOYt9Evjhlf3glyPOM8Zj11_E8izFs4U5W296oKo1aCR1YTyvbIVhxpXlIv6MrhErTkMg9_uw4j-GUGjPg6aYNNkkoQ6qQCeADaVU3PEv_eY6xTy7B8Jk1V6qfJ1FWvGBkoBiGbEYW')">
-<div class="bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-label-sm font-label-sm text-on-surface flex items-center gap-1.5">
-<span class="material-symbols-outlined text-primary text-[16px]">location_on</span>
-              شارع عمر لطفي، المنصورة
-            </div>
+<div class="w-full h-32 rounded-xl bg-cover bg-center overflow-hidden shadow-inner relative flex items-end p-3" data-location="Takhassusi Branch, Mansoura, Egypt" style="background-image: url('{{ asset('assets/photo-placeholder.svg') }}')">
+              {{ trim(($pharmacy->address ?: $pharmacy->area) . '، ' . $pharmacy->city, '، ') ?: 'لم يُسجل عنوان الفرع بعد' }}
 </div>
 <div class="space-y-2.5 font-label-sm text-label-sm text-on-surface-variant">
 <div class="flex items-center justify-between">
-<span class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-emerald-600">check_circle</span>
-                مستودع الأدوية المبردة (2-8°C):
-              </span>
-<span class="font-bold text-on-surface">مطابق (4.2°C)</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-emerald-600">check_circle</span>حالة العمل:</span>
+<span class="font-bold {{ $pharmacy->is_open ? 'text-emerald-700' : 'text-secondary' }}">{{ $pharmacy->is_open ? 'مفتوحة الآن' : 'مغلقة حالياً' }}</span>
 </div>
 <div class="flex items-center justify-between">
-<span class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-emerald-600">check_circle</span>
-                الربط مع نظام :
-              </span>
-<span class="font-bold text-emerald-700">متصل ونشط</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-emerald-600">call</span>هاتف الفرع:</span>
+<span class="font-bold text-on-surface" dir="ltr">{{ $pharmacy->phone ?: '—' }}</span>
 </div>
 <div class="flex items-center justify-between">
-<span class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-primary">local_shipping</span>
-                مندوبو التوصيل المتوفرون:
-              </span>
-<span class="font-bold text-on-surface">4 مناديب متاحين الآن</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">local_shipping</span>رسوم التوصيل:</span>
+<span class="font-bold text-on-surface">{{ dw_money($pharmacy->delivery_fee) }}</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">medication</span>أصناف في المخزون:</span>
+<span class="font-bold text-on-surface">{{ number_format($stockCount) }}</span>
 </div>
 </div>
 </div>

@@ -115,7 +115,7 @@
 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-md lg:gap-space-lg z-10 w-full lg:w-auto">
 <div class="relative">
 <div class="w-24 h-24 lg:w-28 lg:h-28 rounded-full overflow-hidden shadow-md bg-surface-container-high flex items-center justify-center">
-<img class="w-full h-full object-cover" data-alt="A dignified portrait of a middle-aged Egyptian male with a gentle warm smile, neat traditional beard, wearing crisp modern casual clothing, natural studio lighting with soft ambient tones in a calm clinical pharmacy setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4At1ny4VC_td-dxxDrShQkSW-sWLGkfbijPo34Tb09XrF5oEAg7qWKmMt80FEXI1o3pn3m-S1U6_2RJnKgtO7reIe0UlO9i8boiDAngACz0E5nfUHWvg0ZAZIJ7H3G-42wEO7aRb8JyY0He78suE-E0IOfDI-Bp2Fy2SUmvtscioxgw29e4z6uOLsSwzlmNu9RKVmEZgLXmepz-LHiq2mvS3bjktCGSZXkTPO7SJ4"/>
+<img class="w-full h-full object-cover" data-alt="A dignified portrait of a middle-aged Egyptian male with a gentle warm smile, neat traditional beard, wearing crisp modern casual clothing, natural studio lighting with soft ambient tones in a calm clinical pharmacy setting" src="{{ asset('assets/photo-placeholder.svg') }}"/>
 </div>
 <button class="absolute bottom-0 left-0 bg-primary text-on-primary w-8 h-8 rounded-full flex items-center justify-center shadow-md hover:bg-secondary transition-all" title="تحديث الصورة الشخصية" type="button">
 <span class="material-symbols-outlined text-[18px]">photo_camera</span>
@@ -331,7 +331,7 @@
 <!-- Static Delivery Location Preview -->
 <div class="w-full flex flex-col gap-2">
 <span class="font-label-lg text-label-lg font-bold text-on-surface">نطاق التغطية الصيدلانية السريعة لعنوانك الرئيسي</span>
-<div class="w-full h-44 rounded-xl bg-cover bg-center overflow-hidden relative shadow-inner" data-location="Al Malqa, Mansoura, Egypt" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5M35BR1EGSv-Z-QQsfZMbETq4JEUBTegG1heb_nCN7B3hy4vu24hbknZcuejS1nn3VxXVVGRii5GF9RzHCGzOAloKxDkD3ZdncuciXN4UFrkeNOfclyjtLM3GS7fOjHG6JI6oQIDw1kY3aXBRFQ0duzweCs2gewOXQ3dqObjEiVEd_Tq14V90n76Ko1RSokRo9CTPFr9QX8PQazNx0aabWyaW8bRjkrwARxNEBFSS')">
+<div class="w-full h-44 rounded-xl bg-cover bg-center overflow-hidden relative shadow-inner" data-location="Al Malqa, Mansoura, Egypt" style="background-image: url('{{ asset('assets/photo-placeholder.svg') }}')">
 <div class="absolute inset-0 bg-inverse-surface/10 flex items-center justify-center">
 <span class="px-4 py-2 rounded-xl bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-md text-label-md shadow-md flex items-center gap-2">
 <span class="material-symbols-outlined text-primary text-[20px]">local_shipping</span>

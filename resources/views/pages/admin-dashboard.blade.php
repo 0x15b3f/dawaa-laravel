@@ -60,13 +60,13 @@
 </div>
 <div>
 <div class="flex items-baseline gap-space-xs">
-<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">14,820</span>
-<span class="font-label-sm text-label-sm text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-bold">+8.4%</span>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">{{ number_format($counts['patients'] + $counts['doctors'] + $counts['pharmacies'] + 1) }}</span>
+<span class="font-label-sm text-label-sm text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-bold">حسابات نشطة</span>
 </div>
 <div class="mt-space-sm pt-space-xs flex items-center justify-between text-outline font-label-sm text-label-sm">
-<span>مرضى: 12,450</span>
-<span>أطباء: 1,530</span>
-<span>صيادلة: 840</span>
+<span>مرضى: {{ number_format($counts['patients']) }}</span>
+<span>أطباء: {{ number_format($counts['doctors']) }}</span>
+<span>صيادلة: {{ number_format($counts['pharmacies']) }}</span>
 </div>
 </div>
 </div>
@@ -80,14 +80,14 @@
 </div>
 <div>
 <div class="flex items-baseline gap-space-xs">
-<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">1,248</span>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">{{ number_format($prescriptionsToday) }}</span>
 <span class="font-label-sm text-label-sm text-primary font-bold">وصفة</span>
 </div>
 <div class="mt-space-sm flex items-center gap-space-xs">
 <div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
-<div class="bg-emerald-600 h-full rounded-full" style="width: 99.2%"></div>
+<div class="bg-emerald-600 h-full rounded-full" style="width: {{ $completionRate }}%"></div>
 </div>
-<span class="font-label-sm text-label-sm text-emerald-700 font-bold whitespace-nowrap">99.2% صرف</span>
+<span class="font-label-sm text-label-sm text-emerald-700 font-bold whitespace-nowrap">{{ $completionRate }}% تسليم</span>
 </div>
 </div>
 </div>
@@ -101,12 +101,12 @@
 </div>
 <div>
 <div class="flex items-baseline gap-space-xs">
-<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">350</span>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">{{ number_format($counts['pharmacies']) }}</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant font-bold">صيدلية نشطة</span>
 </div>
 <div class="mt-space-sm flex items-center gap-1 font-label-sm text-label-sm text-outline">
 <span class="material-symbols-outlined text-[15px] text-primary">location_on</span>
-<span>تغطية 14 مدينة رئيسية</span>
+<span>تغطية {{ number_format($citiesCount) }} مدينة مسجلة</span>
 </div>
 </div>
 </div>
@@ -120,7 +120,7 @@
 </div>
 <div>
 <div class="flex items-baseline gap-space-xs">
-<span class="font-headline-lg text-headline-lg text-error font-extrabold">7</span>
+<span class="font-headline-lg text-headline-lg text-error font-extrabold">{{ number_format(\App\Models\User::where('status', 'pending')->count()) }}</span>
 <span class="font-label-sm text-label-sm text-on-error-container font-bold">طلبات جديدة</span>
 </div>
 <div class="mt-space-sm font-label-sm text-label-sm text-outline">
@@ -131,18 +131,18 @@
 <!-- KPI 5: Drug Interactions Prevented -->
 <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
 <div class="flex items-center justify-between mb-space-sm">
-<span class="font-label-sm text-label-sm text-outline">تعارضات دوائية تم منعها</span>
+<span class="font-label-sm text-label-sm text-outline">أصناف في دليل الأدوية</span>
 <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
 <span class="material-symbols-outlined text-[18px]">health_and_safety</span>
 </div>
 </div>
 <div>
 <div class="flex items-baseline gap-space-xs">
-<span class="font-headline-lg text-headline-lg text-primary font-extrabold">18</span>
-<span class="font-label-sm text-label-sm text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-bold">حماية تامة</span>
+<span class="font-headline-lg text-headline-lg text-primary font-extrabold">{{ number_format($counts['medicines']) }}</span>
+<span class="font-label-sm text-label-sm text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-bold">دواء مسجل</span>
 </div>
 <div class="mt-space-sm font-label-sm text-label-sm text-outline">
-<span>سلامة المريض صفر أخطاء دوائية</span>
+<span>مرجع الأدوية الموحد لشبكة دوائي</span>
 </div>
 </div>
 </div>
@@ -178,96 +178,37 @@
 </div>
 <!-- Operations Stream Items -->
 <div class="space-y-space-sm mt-space-sm">
-<!-- Item 1: Dispensed Prescription -->
+@forelse($stream as $row)
+@php($item = $row['model'])
 <div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md">
 <div class="flex items-start gap-space-md">
-<div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">check_circle</span>
+<div class="w-10 h-10 rounded-xl {{ $row['type'] === 'order' ? 'bg-emerald-100 text-emerald-800' : 'bg-surface-container text-primary' }} flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">{{ $row['type'] === 'order' ? 'receipt_long' : 'note_add' }}</span>
 </div>
 <div class="flex flex-col">
 <div class="flex items-center gap-space-sm flex-wrap">
-<span class="font-label-lg text-label-lg text-on-surface font-bold">أحمد عبد الله عبد الرحمن</span>
-<span class="px-2 py-0.5 rounded-md bg-surface-container font-label-sm text-label-sm text-outline">#MED-88402</span>
-<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-bold">مكتمل ومصادق</span>
+<span class="font-label-lg text-label-lg text-on-surface font-bold">{{ $item->patient->name }}</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container font-label-sm text-label-sm text-outline" dir="ltr">#{{ $item->code }}</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold {{ $row['type'] === 'order' ? dw_status_class($item->status) : 'bg-surface-container text-on-surface-variant' }}">{{ dw_status_label($item->status) }}</span>
 </div>
 <div class="flex flex-wrap items-center gap-x-space-md gap-y-1 font-body-sm text-body-sm text-on-surface-variant mt-1">
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">store</span>صيدلية صيدلية الشفاء الحديثة (فرع المنصورة)</span>
+@if($row['type'] === 'order')
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">store</span>{{ $item->pharmacy->name }}</span>
 <span class="text-outline-variant">•</span>
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">stethoscope</span>د. محمد مصطفى (استشاري باطنة)</span>
-</div>
-</div>
-</div>
-<div class="text-left font-label-sm text-label-sm text-outline shrink-0">
-              منذ دقيقتين
-            </div>
-</div>
-<!-- Item 2: Prescription In Prep -->
-<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">hourglass_top</span>
-</div>
-<div class="flex flex-col">
-<div class="flex items-center gap-space-sm flex-wrap">
-<span class="font-label-lg text-label-lg text-on-surface font-bold">سارة محمد المنصور</span>
-<span class="px-2 py-0.5 rounded-md bg-surface-container font-label-sm text-label-sm text-outline">#MED-88401</span>
-<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-label-sm text-label-sm font-bold">قيد التجهيز والصرف</span>
-</div>
-<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 font-body-sm text-body-sm text-on-surface-variant mt-1">
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">medication</span>فيتامين د3 - 50,000 وحدة دولية (كوليكالسيفيرول)</span>
+<span class="flex items-center gap-1">{{ dw_money($item->total) }}</span>
+@else
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">stethoscope</span>{{ $item->doctor->name }}</span>
 <span class="text-outline-variant">•</span>
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">local_pharmacy</span>صيدلية الدواء المتميزة</span>
+<span class="flex items-center gap-1">{{ $item->items->count() }} صنف دوائي</span>
+@endif
 </div>
 </div>
 </div>
-<div class="text-left font-label-sm text-label-sm text-outline shrink-0">
-              منذ 6 دقائق
-            </div>
+<div class="text-left font-label-sm text-label-sm text-outline shrink-0">{{ dw_date($row['at'], 'Y-m-d h:i A') }}</div>
 </div>
-<!-- Item 3: هيئة الدواء المصرية Audit Request -->
-<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-900 flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">policy</span>
-</div>
-<div class="flex flex-col">
-<div class="flex items-center gap-space-sm flex-wrap">
-<span class="font-label-lg text-label-lg text-on-surface font-bold">صيدلية زهرة النيل</span>
-<span class="px-2 py-0.5 rounded-md bg-surface-container font-label-sm text-label-sm text-outline">#LIC-2025-09</span>
-<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-label-sm text-label-sm font-bold">تدقيق ترخيص هيئة الدواء المصرية</span>
-</div>
-<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 font-body-sm text-body-sm text-on-surface-variant mt-1">
-<span>طلب تجديد الترخيص الصيدلي وربط المستودع الذكي بمنصة الشراء الموحد</span>
-</div>
-</div>
-</div>
-<div class="text-left font-label-sm text-label-sm text-outline shrink-0">
-              منذ 14 دقيقة
-            </div>
-</div>
-<!-- Item 4: Newly Prescribed -->
-<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-10 h-10 rounded-xl bg-surface-container text-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[22px]">note_add</span>
-</div>
-<div class="flex flex-col">
-<div class="flex items-center gap-space-sm flex-wrap">
-<span class="font-label-lg text-label-lg text-on-surface font-bold">محمود عبد العزيز إبراهيم</span>
-<span class="px-2 py-0.5 rounded-md bg-surface-container font-label-sm text-label-sm text-outline">#MED-88399</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-bold">وصفة جديدة صادرة</span>
-</div>
-<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 font-body-sm text-body-sm text-on-surface-variant mt-1">
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">pill</span>أوميبرازول 20 ملغ (كبسولات مقاومة لإفراز الحمض)</span>
-<span class="text-outline-variant">•</span>
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">stethoscope</span>د. محمود الشريف</span>
-</div>
-</div>
-</div>
-<div class="text-left font-label-sm text-label-sm text-outline shrink-0">
-              منذ 21 دقيقة
-            </div>
-</div>
+@empty
+<div class="p-space-md rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">لا توجد عمليات مسجلة بعد.</div>
+@endforelse
 </div>
 </div>
 <!-- Live Throughput Visualization & Regional Load -->
@@ -291,53 +232,38 @@
 <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-surface-variant"></span>فحوصات تعارض</span>
 </div>
 </div>
-<!-- SVG Line Chart Data Visualization (Compact, pure CSS & SVG) -->
-<div class="w-full h-48 bg-surface-container-low rounded-xl p-space-md flex flex-col justify-end relative overflow-hidden">
-<svg class="w-full h-32 overflow-visible" viewbox="0 0 700 120">
-<defs>
-<lineargradient id="grad-primary" x1="0" x2="0" y1="0" y2="1">
-<stop offset="0%" stop-color="#b91c1c" stop-opacity="0.25"></stop>
-<stop offset="100%" stop-color="#b91c1c" stop-opacity="0.0"></stop>
-</lineargradient>
-</defs>
-<!-- Background Grid lines -->
-<line stroke="#eeeeef" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="700" y1="20" y2="20"></line>
-<line stroke="#eeeeef" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="700" y1="60" y2="60"></line>
-<line stroke="#eeeeef" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="700" y1="100" y2="100"></line>
-<!-- Area Fill -->
-<polygon fill="url(#grad-primary)" points="0,110 50,95 110,80 170,90 230,60 290,45 350,30 410,40 470,20 530,35 590,15 650,25 700,10 700,120 0,120"></polygon>
-<!-- Line Stroke -->
-<polyline fill="none" points="0,110 50,95 110,80 170,90 230,60 290,45 350,30 410,40 470,20 530,35 590,15 650,25 700,10" stroke="#b91c1c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline>
-<!-- Key Metric Anchor Dots -->
-<circle cx="350" cy="30" fill="#b91c1c" r="4" stroke="#ffffff" stroke-width="2"></circle>
-<circle cx="590" cy="15" fill="#93000b" r="5" stroke="#ffffff" stroke-width="2"></circle>
-<circle cx="700" cy="10" fill="#b91c1c" r="4" stroke="#ffffff" stroke-width="2"></circle>
-</svg>
-<div class="flex items-center justify-between text-outline font-label-sm text-label-sm pt-2">
-<span>08:00 ص</span>
-<span>10:00 ص</span>
-<span>12:00 م</span>
-<span>02:00 م (الذروة: 310 عملية/د)</span>
-<span>04:00 م</span>
-<span>06:00 م</span>
-<span>الآن</span>
+<div class="w-full bg-surface-container-low rounded-xl p-space-md">
+<div class="flex items-end justify-between gap-1.5 h-32">
+@foreach($hourly as $hour)
+<div class="flex-1 h-full flex flex-col items-center justify-end gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">{{ $hour['count'] }}</span>
+<div class="w-full rounded-t-md bg-primary-container" style="height: {{ max(3, (int) round($hour['count'] / $hourlyMax * 100)) }}%"></div>
+</div>
+@endforeach
+</div>
+<div class="flex justify-between text-outline font-label-sm text-label-sm pt-2">
+@foreach($hourly as $hour)
+<span>{{ $hour['label'] }}</span>
+@endforeach
+</div>
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md mt-space-md">
 <div class="p-space-sm bg-surface-container-low rounded-xl">
-<span class="font-label-sm text-label-sm text-outline">معدل الفحص الدوائي الفوري</span>
-<div class="font-headline-sm text-headline-sm text-on-surface font-extrabold mt-0.5">0.18 ثانية</div>
-<span class="font-label-sm text-label-sm text-emerald-700">ضمن المعايير الآمنة العالمية</span>
+<span class="font-label-sm text-label-sm text-outline">وصفات صادرة اليوم</span>
+<div class="font-headline-sm text-headline-sm text-on-surface font-extrabold mt-0.5">{{ number_format($prescriptionsToday) }}</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">من كل الأطباء المسجلين</span>
 </div>
 <div class="p-space-sm bg-surface-container-low rounded-xl">
-<span class="font-label-sm text-label-sm text-outline">حجم البيانات المشفرة اليوم</span>
-<div class="font-headline-sm text-headline-sm text-on-surface font-extrabold mt-0.5">4.82 GB</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant">تشفير كامل AES-256</span>
+<span class="font-label-sm text-label-sm text-outline">طلبات صيدليات اليوم</span>
+<div class="font-headline-sm text-headline-sm text-on-surface font-extrabold mt-0.5">{{ number_format($ordersToday) }}</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">عبر كل الصيدليات</span>
 </div>
 <div class="p-space-sm bg-surface-container-low rounded-xl">
-<span class="font-label-sm text-label-sm text-outline">نسبة نجاح تتبع الدواء</span>
-<div class="font-headline-sm text-headline-sm text-on-surface font-extrabold mt-0.5">99.98%</div>
-<span class="font-label-sm text-label-sm text-emerald-700">تكامل تام مع هيئة الدواء المصرية</span>
+<span class="font-label-sm text-label-sm text-outline">نسبة الطلبات المسلَّمة</span>
+<div class="font-headline-sm text-headline-sm text-on-surface font-extrabold mt-0.5">{{ $completionRate }}%</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">من إجمالي الطلبات المسجلة</span>
+</div>
 </div>
 </div>
 </div>
@@ -431,7 +357,7 @@
 </div>
 <span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">طبيب جديد</span>
 </div>
-<p class="font-label-sm text-label-sm text-on-surface-variant">رخصة وزارة الصحة المصرية: #3991204 - جرى التحقق الآلي بنجاح</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">رخصة وزارة الصحة المصرية: مسجلة ومُتحقق منها آلياً</p>
 <div class="flex items-center gap-space-xs pt-1">
 <button class="flex-1 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-surface-tint transition-colors">
                 مراجعة واعتماد

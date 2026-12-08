@@ -115,7 +115,7 @@
 <!-- Brand Identity Header -->
 <div class="flex flex-col items-center text-center mb-space-lg">
 <div class="relative w-16 h-16 rounded-xl bg-surface-container-low flex items-center justify-center p-space-xs shadow-sm mb-space-sm">
-<img alt="شعار دوائي" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA31-B_woJRnOy7C7Zy_9lqkILwhRrcC1t5vEizfRqjBLB62zXaaroBIvqygI_Ruu5b6NbS5sULujkAmBzX-d_RdtV_NI2V4ec-UJVDGhyMeLJS0EyhFipgTBo1T72ulhxJAeIObFSTEtkPDA7P_Ih0B78X-qBejcMTjoxNBiqMXt8ZbqdNpP-aDH4--DWeGE9NQc0C9ZR0ZSsspYL2pMfUdHfRVCXd9pk9A-Qc2JnC"/>
+<img alt="شعار دوائي" class="w-full h-full object-contain" src="{{ asset('assets/dawaa-logo.svg') }}"/>
 </div>
 <div class="flex items-center gap-space-xs mb-space-xs">
 <span class="font-headline-md text-headline-md text-on-surface tracking-tight">دوائي</span>

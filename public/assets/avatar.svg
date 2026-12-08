@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="صورة الحساب">
+  <rect width="64" height="64" rx="32" fill="#fbe9e9"/>
+  <circle cx="32" cy="25" r="10" fill="#b91c1c" opacity="0.75"/>
+  <path d="M12 58c3-12 10-18 20-18s17 6 20 18z" fill="#b91c1c" opacity="0.75"/>
+</svg>

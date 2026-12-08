@@ -294,7 +294,7 @@
 <div class="flex flex-col sm:flex-row sm:items-center justify-between p-space-md bg-surface-container-low rounded-xl gap-space-md hover:bg-surface-container transition-all">
 <div class="flex items-center gap-space-md min-w-0">
 <div class="w-16 h-16 rounded-xl bg-surface-container-lowest p-1.5 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
-<img class="w-full h-full object-contain rounded-lg" data-alt="Close up studio pharmaceutical photograph of Augmentin 1g antibiotic medicine packaging on clean clinical white background with soft diffused lighting, crisp focus, high contrast, red and white medical colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyDIA8FBVBAR267rmh_Im9gdt10kTTNE-e1omwRVv-O7aj35-7vdGk7bRGmogeNs0tgRYXVYvVyBEBkyN7hC8VrBB-kL4z98yUJZpCtWDA-J4-nSLrWCz9hYarNph0n6aLnHU5yl1neLmtQmrjBYDJrOkTKuh0bvHvf29OvJfcJ9WFXHlJEqD2cnUvZnPcloPCyHtujryyKyNI-E6BF4IdKuKLC8Y3NEi2Plrm4Mdv"/>
+<img class="w-full h-full object-contain rounded-lg" data-alt="Close up studio pharmaceutical photograph of Augmentin 1g antibiotic medicine packaging on clean clinical white background with soft diffused lighting, crisp focus, high contrast, red and white medical colors" src="{{ asset('assets/photo-placeholder.svg') }}"/>
 </div>
 <div class="flex flex-col min-w-0">
 <div class="flex items-center gap-2 flex-wrap">
@@ -356,7 +356,7 @@
 </div>
 </div>
 <!-- Location Map Preview with data-location -->
-<div class="relative w-full h-44 rounded-xl overflow-hidden bg-surface-container-high" data-location="Al Malqa, Mansoura, Egypt" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMMZsIqLdHpcKFJHIS3Gh8Yh5MZdNBwKTnMfFLfqj002v8viLW0hpAYs1ljCr_WCmrufVnN2vOCRLpsBDlq2ikEem9z5IPyagOu0f2b4k_EG-HQpU5AEv9VUDiw-UUMEXFgcjoG2PJpFFhpHPP--qr7sB4QPJdPeV92xOQvc-IBNhXXEbTMAxzpwgFv5nrHwNR7lrUAtgJm4vvcxNPnq3ffWWCjFsdfN2Z5BXRfMFp')">
+<div class="relative w-full h-44 rounded-xl overflow-hidden bg-surface-container-high" data-location="Al Malqa, Mansoura, Egypt" style="background-image: url('{{ asset('assets/photo-placeholder.svg') }}')">
 <div class="absolute inset-0 bg-gradient-to-t from-on-background/70 via-transparent to-transparent flex items-end p-space-md">
 <div class="flex items-center justify-between w-full text-on-tertiary">
 <div class="flex items-center gap-2">

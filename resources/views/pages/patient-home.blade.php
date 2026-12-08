@@ -106,7 +106,7 @@
 @endpush
 
 @section('content')
-<header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_4px_20px_-4px_rgba(23,23,23,0.05)]"><div class="h-20 max-w-[1280px] mx-auto px-gutter-mobile lg:px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrA31-B_woJRnOy7C7Zy_9lqkILwhRrcC1t5vEizfRqjBLB62zXaaroBIvqygI_Ruu5b6NbS5sULujkAmBzX-d_RdtV_NI2V4ec-UJVDGhyMeLJS0EyhFipgTBo1T72ulhxJAeIObFSTEtkPDA7P_Ih0B78X-qBejcMTjoxNBiqMXt8ZbqdNpP-aDH4--DWeGE9NQc0C9ZR0ZSsspYL2pMfUdHfRVCXd9pk9A-Qc2JnC"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary font-bold leading-tight">دوائي</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">رعاية صحية موثوقة</span></div></div><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded-xl"><a aria-current="page" class="px-space-md py-space-sm transition-all duration-200 bg-primary-container text-on-primary font-bold rounded-xl" data-path="home" href="/patient/home">الرئيسية</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="find-medicine" href="/patient/search">البحث عن دواء</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="my-orders" href="/patient/orders">طلباتي</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="profile" href="/patient/profile">الملف الشخصي</a></nav></div><div class="flex items-center gap-space-md"><button aria-label="التنبيهات والإشعارات الطبية" class="relative p-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined block text-[24px]">notifications</span><span class="absolute top-1.5 left-1.5 w-2.5 h-2.5 bg-primary-container rounded-full ring-2 ring-surface-container-lowest"></span></button><div class="flex items-center gap-space-sm p-1 pr-3 bg-surface-container-low rounded-full"><span class="hidden sm:inline font-label-md text-label-md text-on-surface font-semibold">المريض</span><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrA31-B_woJRnOy7C7Zy_9lqkILwhRrcC1t5vEizfRqjBLB62zXaaroBIvqygI_Ruu5b6NbS5sULujkAmBzX-d_RdtV_NI2V4ec-UJVDGhyMeLJS0EyhFipgTBo1T72ulhxJAeIObFSTEtkPDA7P_Ih0B78X-qBejcMTjoxNBiqMXt8ZbqdNpP-aDH4--DWeGE9NQc0C9ZR0ZSsspYL2pMfUdHfRVCXd9pk9A-Qc2JnC"/></div></div></div></header><main class="w-full pt-20 bg-background min-h-[calc(100vh-140px)]"><div class="flex flex-col w-full">
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_4px_20px_-4px_rgba(23,23,23,0.05)]"><div class="h-20 max-w-[1280px] mx-auto px-gutter-mobile lg:px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="{{ asset('assets/avatar.svg') }}"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary font-bold leading-tight">دوائي</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">رعاية صحية موثوقة</span></div></div><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded-xl"><a aria-current="page" class="px-space-md py-space-sm transition-all duration-200 bg-primary-container text-on-primary font-bold rounded-xl" data-path="home" href="/patient/home">الرئيسية</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="find-medicine" href="/patient/search">البحث عن دواء</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="my-orders" href="/patient/orders">طلباتي</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="profile" href="/patient/profile">الملف الشخصي</a></nav></div><div class="flex items-center gap-space-md"><button aria-label="التنبيهات والإشعارات الطبية" class="relative p-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined block text-[24px]">notifications</span><span class="absolute top-1.5 left-1.5 w-2.5 h-2.5 bg-primary-container rounded-full ring-2 ring-surface-container-lowest"></span></button><div class="flex items-center gap-space-sm p-1 pr-3 bg-surface-container-low rounded-full"><span class="hidden sm:inline font-label-md text-label-md text-on-surface font-semibold">المريض</span><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="{{ asset('assets/avatar.svg') }}"/></div></div></div></header><main class="w-full pt-20 bg-background min-h-[calc(100vh-140px)]"><div class="flex flex-col w-full">
 <!-- Toast Notification Alert -->
 <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-space-sm bg-inverse-surface text-inverse-on-surface px-space-lg py-space-md rounded-xl shadow-xl" id="toastNotification">
 <span class="material-symbols-outlined text-primary-fixed text-[22px]">info</span>
@@ -150,7 +150,7 @@
 <!-- Visual Brand Identity Spotlight -->
 <div class="lg:col-span-4 flex justify-center lg:justify-end">
 <div class="relative w-44 h-44 sm:w-56 sm:h-56 p-space-md bg-surface-container-lowest rounded-2xl shadow-md flex items-center justify-center">
-<img alt="شعار دوائي" class="w-full h-full object-contain filter drop-shadow-sm" src="https://lh3.googleusercontent.com/aida/ALJJyrA31-B_woJRnOy7C7Zy_9lqkILwhRrcC1t5vEizfRqjBLB62zXaaroBIvqygI_Ruu5b6NbS5sULujkAmBzX-d_RdtV_NI2V4ec-UJVDGhyMeLJS0EyhFipgTBo1T72ulhxJAeIObFSTEtkPDA7P_Ih0B78X-qBejcMTjoxNBiqMXt8ZbqdNpP-aDH4--DWeGE9NQc0C9ZR0ZSsspYL2pMfUdHfRVCXd9pk9A-Qc2JnC"/>
+<img alt="شعار دوائي" class="w-full h-full object-contain filter drop-shadow-sm" src="{{ asset('assets/dawaa-logo.svg') }}"/>
 <div class="absolute -bottom-3 bg-surface-container-lowest shadow-md px-space-md py-1 rounded-full flex items-center gap-1.5 text-on-surface">
 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
 <span class="font-label-sm text-label-sm font-semibold">الصيدليات متصلة الآن</span>
@@ -219,130 +219,49 @@
 </div>
 <!-- Pharmacy Cards Grid -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
-<!-- Pharmacy Card 1 -->
+@forelse($pharmacies as $pharmacy)
 <div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md relative overflow-hidden group">
 <div class="space-y-space-sm">
 <div class="flex items-start justify-between gap-space-sm">
 <div>
-<span class="px-space-sm py-0.5 bg-emerald-50 text-emerald-800 font-label-sm text-label-sm rounded-md font-semibold inline-block mb-1.5">متاحة الآن</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">صيدلية صيدلية الشفاء الحديثة</h3>
+<span class="px-space-sm py-0.5 bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm rounded-md font-semibold inline-block mb-1.5">{{ $pharmacy->is_open ? 'مفتوحة الآن' : 'مغلقة حالياً' }}</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ $pharmacy->name }}</h3>
 </div>
 <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
 <span class="material-symbols-outlined text-amber-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label-md text-label-md text-on-surface font-bold">4.9</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">{{ number_format((float) $pharmacy->rating, 1) }}</span>
 </div>
 </div>
-<!-- Pharmacy Visual Context -->
 <div class="w-full h-36 rounded-xl overflow-hidden bg-surface-container-low relative">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern upscale pharmacy interior with clean white shelves, organized prescription medicine bottles, soft clinical lighting, and high-tech consultation desk with warm minimal aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCxqowc2Y2_e20NufYfeYk_q8EcgoxvrEs9v0xsFTXYVqfqL3HnUtl5KN4Qa766vLP8_v8V908S5oZ6v5lwEZYQxK50u44a8QaNHqCN6JdUquOtDMg8fDojOZn_JvkP0nvTDGN5dj1cdmk0hAKHs-ccHyFguJoYSF_u8DOy4wnRVABFVAPtqjd_wzOthkL_owxywTtP2Wei2Q7o94QPgaGwnHLZGOuxe9MBGeLCZnV"/>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="{{ $pharmacy->name }}" src="{{ asset('assets/photo-placeholder.svg') }}"/>
 <div class="absolute bottom-2 right-2 bg-surface-container-lowest/90 backdrop-blur-sm px-2.5 py-1 rounded-lg flex items-center gap-1 font-label-sm text-label-sm text-on-surface">
-<span class="material-symbols-outlined text-[16px] text-primary">distance</span>
-<span>650 متر (5 دقائق)</span>
+<span class="material-symbols-outlined text-[16px] text-primary">local_shipping</span>
+<span>رسوم التوصيل {{ dw_money($pharmacy->delivery_fee) }}</span>
 </div>
 </div>
 <div class="space-y-1.5 pt-1">
 <div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
 <span class="material-symbols-outlined text-[18px]">location_on</span>
-<span class="truncate">شارع عمر لطفي، حي توريل</span>
+<span class="truncate">{{ trim(($pharmacy->address ?: $pharmacy->area) . '، ' . $pharmacy->city, '، ') ?: 'العنوان غير مسجل' }}</span>
 </div>
 <div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
 <span class="material-symbols-outlined text-[18px]">call</span>
-<span class="font-mono text-body-sm" dir="ltr">050-235-6789</span>
-</div>
-<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-[18px]">moped</span>
-<span>توصيل سريع واستلام شخصي متوفر</span>
-</div>
-</div>
-</div>
-<button class="w-full py-3 bg-surface-container-low hover:bg-primary-container hover:text-on-primary text-on-surface font-label-lg text-label-lg font-bold rounded-xl transition-all flex items-center justify-center gap-space-xs cursor-pointer group-hover:bg-primary-container group-hover:text-on-primary" onclick="window.orderFromPharmacy('صيدلية صيدلية الشفاء الحديثة')" type="button">
-<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
-<span>طلب دواء من هذه الصيدلية</span>
-</button>
-</div>
-<!-- Pharmacy Card 2 -->
-<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md relative overflow-hidden group">
-<div class="space-y-space-sm">
-<div class="flex items-start justify-between gap-space-sm">
-<div>
-<span class="px-space-sm py-0.5 bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm rounded-md font-semibold inline-block mb-1.5">مفتوحة 24 ساعة</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">صيدلية الدواء المتميزة</h3>
-</div>
-<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
-<span class="material-symbols-outlined text-amber-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label-md text-label-md text-on-surface font-bold">4.8</span>
-</div>
-</div>
-<!-- Pharmacy Visual Context -->
-<div class="w-full h-36 rounded-xl overflow-hidden bg-surface-container-low relative">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Contemporary pharmaceutical store dispenegpy counter with a pharmacist in a white coat organizing medication boxes, bright luminous interior, tidy glass shelves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAmOHwMhhjHTi5tyJdc8HiXSNAeThS7hmEXSZSTASP5pfzOkneO2xzHeVGKyj9xQkoQzgWECRnUevIotg1sBgaWlDVAlgSbqZLVPJUQinHh6zARtWhaoyGj2KHT3-DqzJwlKxpWgQVnwRmB4WYQrtvRoVYer5T-Hcf1kUDsmHRmBqJpAOMVnMPGkhvpTsWogNDDipU1K8rwOpTWHZzPZbwcY_gv24zzxVkU_dLueHE"/>
-<div class="absolute bottom-2 right-2 bg-surface-container-lowest/90 backdrop-blur-sm px-2.5 py-1 rounded-lg flex items-center gap-1 font-label-sm text-label-sm text-on-surface">
-<span class="material-symbols-outlined text-[16px] text-primary">distance</span>
-<span>1.2 كم (9 دقائق)</span>
-</div>
-</div>
-<div class="space-y-1.5 pt-1">
-<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-[18px]">location_on</span>
-<span class="truncate">شارع 23 يوليو، حي السلام</span>
-</div>
-<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-[18px]">call</span>
-<span class="font-mono text-body-sm" dir="ltr">050-233-4455</span>
+<span class="font-mono text-body-sm" dir="ltr">{{ $pharmacy->phone ?: '—' }}</span>
 </div>
 <div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
 <span class="material-symbols-outlined text-[18px]">schedule</span>
-<span>خدمة ليلية مستمرة بدون انقطاع</span>
+<span>{{ $pharmacy->is_open ? 'تستقبل الطلبات الآن' : 'لا تستقبل طلبات حالياً' }}</span>
 </div>
 </div>
 </div>
-<button class="w-full py-3 bg-surface-container-low hover:bg-primary-container hover:text-on-primary text-on-surface font-label-lg text-label-lg font-bold rounded-xl transition-all flex items-center justify-center gap-space-xs cursor-pointer group-hover:bg-primary-container group-hover:text-on-primary" onclick="window.orderFromPharmacy('صيدلية الدواء المتميزة')" type="button">
+<a class="w-full py-3 bg-surface-container-low hover:bg-primary-container hover:text-on-primary text-on-surface font-label-lg text-label-lg font-bold rounded-xl transition-all flex items-center justify-center gap-space-xs" href="{{ route('patient.search') }}">
 <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
 <span>طلب دواء من هذه الصيدلية</span>
-</button>
+</a>
 </div>
-<!-- Pharmacy Card 3 -->
-<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-space-md relative overflow-hidden group">
-<div class="space-y-space-sm">
-<div class="flex items-start justify-between gap-space-sm">
-<div>
-<span class="px-space-sm py-0.5 bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm rounded-md font-semibold inline-block mb-1.5">أدوية تخصصية</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">صيدلية زهرة النيل</h3>
-</div>
-<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
-<span class="material-symbols-outlined text-amber-500 text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label-md text-label-md text-on-surface font-bold">4.7</span>
-</div>
-</div>
-<!-- Pharmacy Visual Context -->
-<div class="w-full h-36 rounded-xl overflow-hidden bg-surface-container-low relative">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Sleek boutique medical center dispenegpy with pristine glass counters, refrigerated medicine storage unit, tranquil ambient daylight, and organized pharmaceutical care products." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrXgChcolminjgc-kOyJyJqMLuYnX7N4DdFzgqWSSTP6IkLfX-q4xX8v_I8k62du2eA6X4c7FXXsZAVJkJGueLUf3UY3nTYxOnDaCXFxqnUYVwifim2o3CiNICaTYqjsoZR-zJbnSLYoUBGtxrGSf3t1lSEJgHf9eGO4emSdraLGdZNn57ds42hlwnLIepqf7WO3msh_4GZd93P0f2STaTtel6jsR0k06V6Bz2iVa_"/>
-<div class="absolute bottom-2 right-2 bg-surface-container-lowest/90 backdrop-blur-sm px-2.5 py-1 rounded-lg flex items-center gap-1 font-label-sm text-label-sm text-on-surface">
-<span class="material-symbols-outlined text-[16px] text-primary">distance</span>
-<span>1.8 كم (14 دقيقة)</span>
-</div>
-</div>
-<div class="space-y-1.5 pt-1">
-<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-[18px]">location_on</span>
-<span class="truncate">شارع الجمهورية، حي النور</span>
-</div>
-<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-[18px]">call</span>
-<span class="font-mono text-body-sm" dir="ltr">050-247-0884</span>
-</div>
-<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-[18px]">vaccines</span>
-<span>توفير فوري للأدوية النادرة والحرجة</span>
-</div>
-</div>
-</div>
-<button class="w-full py-3 bg-surface-container-low hover:bg-primary-container hover:text-on-primary text-on-surface font-label-lg text-label-lg font-bold rounded-xl transition-all flex items-center justify-center gap-space-xs cursor-pointer group-hover:bg-primary-container group-hover:text-on-primary" onclick="window.orderFromPharmacy('صيدلية زهرة النيل')" type="button">
-<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
-<span>طلب دواء من هذه الصيدلية</span>
-</button>
-</div>
-</div>
+@empty
+<div class="col-span-full p-space-lg rounded-2xl bg-surface-container-lowest text-on-surface-variant font-body-sm text-body-sm">لا توجد صيدليات مفتوحة مسجلة حالياً.</div>
+@endforelse
 </section>
 <!-- 4. Recent Orders Section -->
 <section class="space-y-space-lg">
@@ -357,75 +276,38 @@
 </a>
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
-<!-- Order Card 1 -->
+@forelse($orders as $order)
 <div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm hover:shadow-md transition-all space-y-space-md flex flex-col justify-between">
 <div class="space-y-space-sm">
 <div class="flex items-center justify-between border-b pb-3" style="border-color: #eeeeef;">
 <div class="flex items-center gap-space-xs">
-<span class="font-label-sm text-label-sm font-mono text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">#ORD-9281</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">أمس، 04:30 م</span>
+<span class="font-label-sm text-label-sm font-mono text-on-surface-variant bg-surface-container px-2 py-0.5 rounded" dir="ltr">#{{ $order->code }}</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">{{ dw_date($order->created_at, 'Y-m-d h:i A') }}</span>
 </div>
-<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-label-sm text-label-sm font-bold">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                تم التوصيل بنجاح
-              </span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full font-label-sm text-label-sm font-bold {{ dw_status_class($order->status) }}">{{ dw_status_label($order->status) }}</span>
 </div>
 <div class="flex items-center gap-space-md pt-2">
 <div class="w-16 h-16 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-primary text-[32px]">medication_liquid</span>
+<span class="material-symbols-outlined text-primary text-[32px]">medication</span>
 </div>
 <div class="space-y-0.5">
-<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">أوجمنتين 1 جم (Augmentin 1g)</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">الصيدلية: صيدلية صيدلية الشفاء الحديثة</p>
-<p class="font-label-sm text-label-sm text-on-surface-variant">عبوة واحدة • مضاد حيوي واسع المجال</p>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ $order->items->first()?->medicine_name ?? 'طلب دواء' }}@if($order->items->count() > 1) +{{ $order->items->count() - 1 }} أصناف@endif</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">الصيدلية: {{ $order->pharmacy->name }}</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">{{ dw_money($order->total) }} • {{ $order->fulfillment === 'delivery' ? 'توصيل منزلي' : 'استلام من الصيدلية' }}</p>
 </div>
 </div>
 </div>
 <div class="flex items-center gap-space-sm pt-space-xs">
-<button class="flex-1 py-2.5 bg-primary-container hover:bg-secondary-container text-on-primary font-label-lg text-label-lg font-bold rounded-xl transition-all flex items-center justify-center gap-space-xs cursor-pointer shadow-sm" onclick="window.reorderMedicine('#ORD-9281', 'أوجمنتين 1 جم')" type="button">
-<span class="material-symbols-outlined text-[18px]">replay</span>
-<span>إعادة الطلب</span>
-</button>
-<button class="px-space-md py-2.5 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg font-bold rounded-xl transition-all cursor-pointer" onclick="window.showToast('تفاصيل الوصفة الطبية لطلب #ORD-9281')" type="button">
-<span>تفاصيل الفاتورة</span>
-</button>
+<a class="flex-1 py-2.5 bg-primary-container hover:bg-secondary-container text-on-primary font-label-lg text-label-lg font-bold rounded-xl transition-all flex items-center justify-center gap-space-xs" href="{{ route('patient.orders.show', $order) }}">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span>تفاصيل الطلب</span>
+</a>
+<a class="px-space-md py-2.5 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg font-bold rounded-xl transition-all" href="{{ route('patient.orders.index') }}">كل الطلبات</a>
 </div>
 </div>
-<!-- Order Card 2 -->
-<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm hover:shadow-md transition-all space-y-space-md flex flex-col justify-between">
-<div class="space-y-space-sm">
-<div class="flex items-center justify-between border-b pb-3" style="border-color: #eeeeef;">
-<div class="flex items-center gap-space-xs">
-<span class="font-label-sm text-label-sm font-mono text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">#ORD-9304</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">اليوم، 11:15 ص</span>
-</div>
-<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 text-amber-800 font-label-sm text-label-sm font-bold">
-<span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-ping"></span>
-                قيد التجهيز بالصيدلية
-              </span>
-</div>
-<div class="flex items-center gap-space-md pt-2">
-<div class="w-16 h-16 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-primary text-[32px]">pill</span>
-</div>
-<div class="space-y-0.5">
-<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">بنادول إكسترا (Panadol Extra)</h4>
-<p class="font-body-sm text-body-sm text-on-surface-variant">الصيدلية: صيدلية الدواء المتميزة</p>
-<p class="font-label-sm text-label-sm text-on-surface-variant">عبوتان • شريط 24 قرص</p>
-</div>
-</div>
-</div>
-<div class="flex items-center gap-space-sm pt-space-xs">
-<button class="flex-1 py-2.5 bg-secondary hover:bg-primary-container text-on-secondary font-label-lg text-label-lg font-bold rounded-xl transition-all flex items-center justify-center gap-space-xs cursor-pointer shadow-sm" onclick="window.trackOrder('#ORD-9304')" type="button">
-<span class="material-symbols-outlined text-[18px]">local_shipping</span>
-<span>تتبع الطلب مباشرة</span>
-</button>
-<button class="px-space-md py-2.5 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg font-bold rounded-xl transition-all cursor-pointer flex items-center gap-1" onclick="window.showToast('جاري الاتصال بصيدلية الدواء المتميزة...')" type="button">
-<span class="material-symbols-outlined text-[18px]">call</span>
-<span>الصيدلية</span>
-</button>
-</div>
-</div>
+@empty
+<div class="col-span-full p-space-lg rounded-2xl bg-surface-container-lowest text-on-surface-variant font-body-sm text-body-sm">لا توجد طلبات بعد. ابدأ بطلب دواء من صيدلية قريبة.</div>
+@endforelse
 </div>
 </section>
 <!-- 5. Direct Order Action Banner -->

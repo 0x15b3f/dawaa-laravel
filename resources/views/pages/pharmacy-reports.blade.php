@@ -15,7 +15,7 @@
 <div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
 <span>بوابة الصيدليات</span>
 <span class="material-symbols-outlined text-[14px]">chevron_left</span>
-<span>صيدلية {{ auth()->user()->pharmacy->name ?? auth()->user()->name }} (فرع المنصورة - NH-4902)</span>
+<span>صيدلية {{ auth()->user()->pharmacy->name ?? auth()->user()->name }} ({{ auth()->user()->pharmacy->city ?? '—' }} - {{ auth()->user()->license_no ?? '—' }})</span>
 <span class="material-symbols-outlined text-[14px]">chevron_left</span>
 <span class="text-primary font-bold">التقارير التحليلية</span>
 </div>

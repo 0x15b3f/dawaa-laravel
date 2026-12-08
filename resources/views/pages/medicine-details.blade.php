@@ -130,7 +130,7 @@
 <!-- Medication Image Presentation -->
 <div class="lg:col-span-4 flex flex-col gap-space-md">
 <div class="w-full h-80 rounded-2xl bg-surface-container-low overflow-hidden relative shadow-sm group">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Professional clinical pharmaceutical product photograph of an Augmentin 1g tablet packaging box and foil blister pack, soft clean hospital studio lighting, soft red brand reflection accents, minimalist pure white medical counter background, high resolution 8k" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVoOJn2uN0nENlkjevuNw19ee4ImcqiDh4rnU_jgfwWyA7s0XMmCZsN7j5nKUj9ZLtXpZokTvGqRUqW5kGLadtPXQ9t6h20_AnFozpFg2u_M9QzI-ph5n4gfouT2LMejIkvKp6xQ7nSeiGHSdEcwAd8GhPtNdOyG2oD_ECufO6qPac_rNb4TE5080T2TMCcHp7y2ljK9-ORgGHVBx6C3mrUHdlkei2h6j52_K76dwW"/>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Professional clinical pharmaceutical product photograph of an Augmentin 1g tablet packaging box and foil blister pack, soft clean hospital studio lighting, soft red brand reflection accents, minimalist pure white medical counter background, high resolution 8k" src="{{ asset('assets/photo-placeholder.svg') }}"/>
 <div class="absolute top-space-md right-space-md bg-surface-container-lowest/95 backdrop-blur-md px-space-md py-1 rounded-full shadow-sm flex items-center gap-1.5">
 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
 <span class="font-label-sm text-label-sm text-on-surface font-semibold">متوفر في صيدليات محددة</span>

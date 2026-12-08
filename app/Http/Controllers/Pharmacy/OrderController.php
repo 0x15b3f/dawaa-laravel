@@ -24,9 +24,26 @@ class OrderController extends Controller
 
         $status = $request->query('status');
 
+        $groups = ['processing' => ['review', 'preparing']];
+
         $orders = $pharmacy->orders()->with(['patient', 'items'])
-            ->when($status, fn ($q) => $q->where('status', $status))
+            ->when($status, function ($query) use ($status, $groups) {
+                return isset($groups[$status])
+                    ? $query->whereIn('status', $groups[$status])
+                    : $query->where('status', $status);
+            })
             ->latest()->paginate(10)->withQueryString();
+
+        $counts = [
+            'all' => $pharmacy->orders()->count(),
+            'new' => $pharmacy->orders()->where('status', 'new')->count(),
+            'processing' => $pharmacy->orders()->whereIn('status', ['review', 'preparing'])->count(),
+            'ready' => $pharmacy->orders()->where('status', 'ready')->count(),
+            'delivered' => $pharmacy->orders()->where('status', 'delivered')->count(),
+        ];
+
+        $deliveredToday = $pharmacy->orders()->where('status', 'delivered')
+            ->whereDate('updated_at', today())->count();
 
         $prescriptions = Prescription::with(['doctor', 'patient', 'items'])
             ->whereIn('status', ['sent', 'review', 'ready'])
@@ -37,6 +54,8 @@ class OrderController extends Controller
             'orders' => $orders,
             'prescriptions' => $prescriptions,
             'status' => $status,
+            'counts' => $counts,
+            'deliveredToday' => $deliveredToday,
         ]);
     }
 

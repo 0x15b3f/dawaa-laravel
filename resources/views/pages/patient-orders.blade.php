@@ -125,11 +125,11 @@
 <div class="flex items-center gap-space-sm bg-surface-container-lowest p-space-sm rounded-xl shadow-sm border-0 self-start md:self-auto">
 <div class="px-space-md py-space-xs bg-surface-container-low rounded-lg text-center">
 <span class="block font-label-sm text-label-sm text-on-surface-variant">الطلبات النشطة</span>
-<span class="font-headline-sm text-headline-sm text-primary font-bold">1</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">{{ auth()->user()->orders()->whereNotIn('status', ['delivered','cancelled','rejected'])->count() }}</span>
 </div>
 <div class="px-space-md py-space-xs bg-surface-container-low rounded-lg text-center">
 <span class="block font-label-sm text-label-sm text-on-surface-variant">إجمالي الوصفات</span>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">14</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ auth()->user()->prescriptionsAsPatient()->count() }}</span>
 </div>
 </div>
 </div>
@@ -139,19 +139,19 @@
 <div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-0.5" id="order-tabs">
 <button class="tab-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-all duration-200 bg-primary-container text-on-primary font-bold shadow-sm whitespace-nowrap" data-filter="all" type="button">
           جميع الطلبات
-          <span class="inline-flex items-center justify-center mr-1.5 px-1.5 py-0.2 rounded-full bg-white/20 text-on-primary text-label-sm font-semibold">4</span>
+          <span class="inline-flex items-center justify-center mr-1.5 px-1.5 py-0.2 rounded-full bg-white/20 text-on-primary text-label-sm font-semibold">{{ auth()->user()->orders()->count() }}</span>
 </button>
 <button class="tab-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 whitespace-nowrap" data-filter="active" type="button">
           الطلبات الحالية / النشطة
-          <span class="inline-flex items-center justify-center mr-1.5 px-1.5 py-0.2 rounded-full bg-surface-container-highest text-on-surface-variant text-label-sm font-semibold">1</span>
+          <span class="inline-flex items-center justify-center mr-1.5 px-1.5 py-0.2 rounded-full bg-surface-container-highest text-on-surface-variant text-label-sm font-semibold">{{ auth()->user()->orders()->whereNotIn('status', ['delivered','cancelled','rejected'])->count() }}</span>
 </button>
 <button class="tab-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 whitespace-nowrap" data-filter="completed" type="button">
           الطلبات المكتملة
-          <span class="inline-flex items-center justify-center mr-1.5 px-1.5 py-0.2 rounded-full bg-surface-container-highest text-on-surface-variant text-label-sm font-semibold">2</span>
+          <span class="inline-flex items-center justify-center mr-1.5 px-1.5 py-0.2 rounded-full bg-surface-container-highest text-on-surface-variant text-label-sm font-semibold">{{ auth()->user()->orders()->where('status', 'delivered')->count() }}</span>
 </button>
 <button class="tab-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 whitespace-nowrap" data-filter="cancelled" type="button">
           الملغية
-          <span class="inline-flex items-center justify-center mr-1.5 px-1.5 py-0.2 rounded-full bg-surface-container-highest text-on-surface-variant text-label-sm font-semibold">1</span>
+          <span class="inline-flex items-center justify-center mr-1.5 px-1.5 py-0.2 rounded-full bg-surface-container-highest text-on-surface-variant text-label-sm font-semibold">{{ auth()->user()->orders()->whereIn('status', ['cancelled','rejected'])->count() }}</span>
 </button>
 </div>
 <!-- Action Search & Prescriptions Upload -->
@@ -174,7 +174,7 @@
 <div class="absolute top-0 right-0 left-0 h-1 {{ $order->status === 'delivered' ? 'bg-emerald-400' : ($order->status === 'rejected' ? 'bg-rose-400' : 'bg-amber-400') }}"></div>
 <div class="flex flex-wrap items-center justify-between gap-space-sm pt-1">
 <div class="flex items-center gap-space-sm flex-wrap">
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-normal">#{{ $order->code }}</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-normal" dir="ltr">#{{ $order->code }}</span>
 <span class="text-on-surface-variant font-body-sm text-body-sm">•</span>
 <div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md"><span class="material-symbols-outlined text-[16px]">schedule</span><span>{{ dw_date($order->created_at, 'Y-m-d h:i A') }}</span></div>
 <span class="text-on-surface-variant font-body-sm text-body-sm">•</span>

@@ -38,6 +38,7 @@ class PatientController extends Controller
         return view('pages.doctor-medical-record', [
             'patient' => $patient->load('patientProfile'),
             'prescriptions' => $prescriptions,
+            'orders' => $patient->orders()->with(['pharmacy', 'items'])->latest()->take(5)->get(),
             'medicines' => Medicine::orderBy('name_ar')->get(),
             'diagnoses' => [
                 'التهاب حاد في الجيوب الأنفية',

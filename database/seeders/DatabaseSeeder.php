@@ -128,9 +128,11 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+        $seedQuantities = [40, 12, 60, 0, 8, 90, 30, 6, 55, 25, 14, 100];
+
         foreach ([$pharmacy, $pharmacy2] as $ph) {
             foreach ($created as $i => $medicine) {
-                $quantity = $i === 3 ? 0 : random_int(4, 120);
+                $quantity = $seedQuantities[$i % count($seedQuantities)];
                 PharmacyStock::create([
                     'pharmacy_id' => $ph->id, 'medicine_id' => $medicine->id,
                     'price' => $medicine->price + ($i % 3) * 2.5, 'quantity' => $quantity,

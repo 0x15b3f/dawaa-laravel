@@ -106,7 +106,14 @@
 @endpush
 
 @section('content')
-<header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_4px_20px_-4px_rgba(23,23,23,0.05)]"><div class="h-20 max-w-[1280px] mx-auto px-gutter-mobile lg:px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" href="/patient/home"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[24px]">local_pharmacy</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary font-bold leading-tight">دوائي</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">رعاية صحية موثوقة</span></div></a><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded-xl"><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="home" href="/patient/home">الرئيسية</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="search-medications" href="/patient/search">البحث عن دواء</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="my-orders" href="/patient/orders">طلباتي</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 relative" data-path="notifications" href="/patient/notifications">الإشعارات<span class="inline-flex items-center justify-center mr-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-primary-container text-on-primary align-middle">3</span></a><a aria-current="page" class="px-space-md py-space-sm transition-all duration-200 bg-primary-container text-on-primary font-bold rounded-xl" data-path="profile" href="/patient/profile">الملف الشخصي</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm p-1 pr-3 pl-1 bg-surface-container-low rounded-full"><span class="hidden sm:inline font-label-md text-label-md text-on-surface font-semibold">المريض</span><div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-label-md">م</div></div></div></div></header><main class="w-full pt-20 bg-background min-h-[calc(100vh-140px)]"><div class="flex flex-col w-full">
+<header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_4px_20px_-4px_rgba(23,23,23,0.05)]"><div class="h-20 max-w-[1280px] mx-auto px-gutter-mobile lg:px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" href="/patient/home"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[24px]">local_pharmacy</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary font-bold leading-tight">دوائي</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">رعاية صحية موثوقة</span></div></a><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold rounded-xl"><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="home" href="/patient/home">الرئيسية</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="search-medications" href="/patient/search">البحث عن دواء</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="my-orders" href="/patient/orders">طلباتي</a><a class="px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 relative" data-path="notifications" href="/patient/notifications">الإشعارات<span class="inline-flex items-center justify-center mr-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-primary-container text-on-primary align-middle">{{ auth()->user()->notifications()->whereNull('read_at')->count() }}</span></a><a aria-current="page" class="px-space-md py-space-sm transition-all duration-200 bg-primary-container text-on-primary font-bold rounded-xl" data-path="profile" href="/patient/profile">الملف الشخصي</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm p-1 pr-3 pl-1 bg-surface-container-low rounded-full"><span class="hidden sm:inline font-label-md text-label-md text-on-surface font-semibold">المريض</span><div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-label-md">م</div></div></div></div></header><main class="w-full pt-20 bg-background min-h-[calc(100vh-140px)]"><div class="flex flex-col w-full">
+@php($profile = $profile ?? $user->patientProfile)
+@if(session('status'))
+<div class="max-w-[1280px] w-full mx-auto px-gutter-mobile lg:px-margin pt-space-md"><div class="p-space-md rounded-xl bg-emerald-50 text-emerald-800 font-label-lg text-label-lg font-bold">{{ session('status') }}</div></div>
+@endif
+@if($errors->any())
+<div class="max-w-[1280px] w-full mx-auto px-gutter-mobile lg:px-margin pt-space-md"><div class="p-space-md rounded-xl bg-error-container text-on-error-container font-body-sm text-body-sm"><ul class="list-disc pr-4">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div></div>
+@endif
 <!-- Dynamic Patient Profile Workspace -->
 <div class="max-w-[1280px] w-full mx-auto px-gutter-mobile lg:px-margin py-space-lg flex flex-col gap-space-lg">
 <!-- Top Identity Card (Patient Overview & Vitals Summary) -->
@@ -132,18 +139,18 @@
 <div class="flex flex-wrap items-center gap-space-md text-on-surface-variant font-body-md text-body-md">
 <span class="flex items-center gap-1.5" dir="ltr">
 <span class="material-symbols-outlined text-[18px] text-tertiary">phone</span>
-<span>01012345678</span>
+<span>{{ $user->phone }}</span>
 </span>
 <span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest"></span>
 <span class="flex items-center gap-1.5">
 <span class="material-symbols-outlined text-[18px] text-tertiary">badge</span>
-<span>رقم الملف الطبي: <strong class="text-on-surface font-semibold">#MED-88402</strong></span>
+<span>رقم الملف الطبي: <strong class="text-on-surface font-semibold" dir="ltr">#MED-{{ str_pad((string) $user->id, 5, '0', STR_PAD_LEFT) }}</strong></span>
 </span>
 </div>
 <div class="flex items-center gap-2 mt-1">
 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-surface-container text-tertiary font-label-sm text-label-sm">
 <span class="material-symbols-outlined text-[14px]">local_hospital</span>
-              مريض مسجل منذ: نوفمبر 2022
+              مريض مسجل منذ: {{ dw_date($user->created_at, 'Y-m') }}
             </span>
 </div>
 </div>
@@ -156,7 +163,7 @@
 </div>
 <div class="flex flex-col">
 <span class="font-label-sm text-label-sm text-on-surface-variant">فصيلة الدم</span>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">O+ (موجب)</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ $profile?->blood_type ?: 'غير محدد' }}</span>
 </div>
 </div>
 <div class="flex-1 sm:flex-none flex items-center gap-space-sm p-3.5 px-5 rounded-xl bg-surface-container-low min-w-[140px]">
@@ -165,7 +172,7 @@
 </div>
 <div class="flex flex-col">
 <span class="font-label-sm text-label-sm text-on-surface-variant">الوصفات النشطة</span>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">3 وصفات</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ number_format($prescriptionsCount) }} وصفة</span>
 </div>
 </div>
 </div>
@@ -199,54 +206,65 @@
 <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">تساعد هذه البيانات صيادلة منصة دوائي في تدقيق الجرعات ومطابقة موانع الاستعمال بدقة كاملة.</p>
 </div>
 <!-- Allergy Alert Banner -->
+@if($profile?->allergies && ! str_contains(mb_strtolower($profile->allergies), 'لا يوجد'))
 <div class="flex items-start gap-space-md p-space-md rounded-xl bg-error-container text-on-error-container">
 <span class="material-symbols-outlined text-[26px] text-error flex-shrink-0 mt-0.5">warning</span>
 <div class="flex flex-col gap-0.5">
 <span class="font-label-lg text-label-lg font-bold">تنبيه الحساسية الدوائية المسجلة</span>
-<p class="font-body-sm text-body-sm text-error">لديك حساسية مسجلة تجاه مركبات <span class="font-bold underline">البنسلين ومشتقاته (Penicillin)</span>. يتم تنبيه أي صيدلي تلقائياً عند فحص وصفاتك الطبية لمنع حدوث أي تداخلات أو حساسية مفرطة.</p>
+<p class="font-body-sm text-body-sm text-error">{{ $profile->allergies }} — يتم تنبيه الصيدلي تلقائياً عند فحص وصفاتك لمنع أي تداخل دوائي.</p>
 </div>
 </div>
-<form class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+@endif
+<form class="grid grid-cols-1 md:grid-cols-2 gap-space-lg" id="profile-form" method="POST" action="{{ route('patient.profile.update') }}">
+@csrf
+@method('PUT')
 <div class="flex flex-col gap-2">
 <label class="font-label-lg text-label-lg text-on-surface font-semibold" for="full-name">الاسم بالكامل (ثلاثي أو رباعي)</label>
 <div class="relative flex items-center">
-<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="full-name" type="text" value="{{ auth()->user()->name }}"/>
+<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="full-name" name="name" required type="text" value="{{ old('name', $user->name) }}"/>
 <span class="material-symbols-outlined absolute left-3 text-tertiary text-[20px]">badge</span>
 </div>
 </div>
 <div class="flex flex-col gap-2">
 <label class="font-label-lg text-label-lg text-on-surface font-semibold" for="phone-number">رقم الهاتف المحمول</label>
 <div class="relative flex items-center" dir="ltr">
-<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all text-left" id="phone-number" type="tel" value="01012345678"/>
+<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all text-left" id="phone-number" name="phone" required type="tel" value="{{ old('phone', $user->phone) }}"/>
 <span class="material-symbols-outlined absolute right-3 text-tertiary text-[20px]">phone</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="email">البريد الإلكتروني (لتسجيل الدخول)</label>
+<div class="relative flex items-center" dir="ltr">
+<input class="w-full h-12 px-4 bg-surface-container rounded-xl text-on-surface-variant font-body-md text-body-md text-left" disabled id="email" type="email" value="{{ $user->email ?? '—' }}"/>
+<span class="material-symbols-outlined absolute right-3 text-tertiary text-[20px]">mail</span>
 </div>
 </div>
 <div class="flex flex-col gap-2">
 <label class="font-label-lg text-label-lg text-on-surface font-semibold" for="birthdate">تاريخ الميلاد</label>
 <div class="relative flex items-center">
-<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="birthdate" type="date" value="1988-06-14"/>
+<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="birthdate" name="birth_date" type="date" value="{{ old('birth_date', $profile?->birth_date ? \Illuminate\Support\Carbon::parse($profile->birth_date)->format('Y-m-d') : '') }}"/>
 <span class="material-symbols-outlined absolute left-3 text-tertiary text-[20px]">calendar_today</span>
 </div>
 </div>
 <div class="flex flex-col gap-2">
 <label class="font-label-lg text-label-lg text-on-surface font-semibold" for="blood-type">فصيلة الدم</label>
 <div class="relative flex items-center">
-<select class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all appearance-none cursor-pointer" id="blood-type">
-<option value="O+">O+ (موجب)</option>
-<option value="O-">O- (سالب)</option>
-<option value="A+">A+ (موجب)</option>
-<option value="A-">A- (سالب)</option>
-<option value="B+">B+ (موجب)</option>
-<option value="B-">B- (سالب)</option>
-<option value="AB+">AB+ (موجب)</option>
-<option value="AB-">AB- (سالب)</option>
+<select class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all appearance-none cursor-pointer" id="blood-type" name="blood_type">
+<option value="">غير محدد</option>
+@foreach(['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'] as $bloodType)
+<option value="{{ $bloodType }}" @selected(old('blood_type', $profile?->blood_type) === $bloodType)>{{ $bloodType }}</option>
+@endforeach
 </select>
 <span class="material-symbols-outlined absolute left-3 text-tertiary text-[20px] pointer-events-none">expand_more</span>
 </div>
 </div>
 <div class="md:col-span-2 flex flex-col gap-2">
-<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="allergy-notes">ملاحظات الحساسية والأمراض المزمنة</label>
-<textarea class="w-full p-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="allergy-notes" rows="3">حساسية شديدة مؤكدة من البنسلين ومضادات البيتا لاكتام، مع وجود ربو تحسسي خفيف موسمي.</textarea>
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="allergy-notes">ملاحظات الحساسية الدوائية</label>
+<textarea class="w-full p-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="allergy-notes" name="allergies" rows="2">{{ old('allergies', $profile?->allergies) }}</textarea>
+</div>
+<div class="md:col-span-2 flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold" for="chronic-notes">الأمراض المزمنة</label>
+<textarea class="w-full p-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="chronic-notes" name="chronic_conditions" rows="2">{{ old('chronic_conditions', $profile?->chronic_conditions) }}</textarea>
 <span class="font-body-sm text-body-sm text-on-surface-variant">تتم مراجعة أي تعديلات على الحساسية الدوائية من قِبل الفريق الصيدلي المختص قبل تطبيقها.</span>
 </div>
 </form>
@@ -260,86 +278,36 @@
 <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">عناوين استلام الأدوية</h2>
 <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">حدد العناوين المعتمدة لتوصيل الأدوية المبردة والوصفات الشهرية بأمان وسرعة.</p>
 </div>
-<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-xl bg-primary-fixed text-primary font-label-lg text-label-lg font-bold hover:bg-secondary-fixed transition-all" type="button">
-<span class="material-symbols-outlined text-[20px]">add_location_alt</span>
-            + إضافة عنوان توصيل جديد
-          </button>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-3 py-1.5 rounded-xl">العناوين تُدار من صفحة إتمام الطلب</span>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-<!-- Primary Home Card -->
+@forelse($user->addresses as $address)
 <div class="relative bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md shadow-sm">
 <div class="flex items-start justify-between">
 <div class="flex items-center gap-space-sm">
-<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center">
+<div class="w-10 h-10 rounded-xl {{ $address->is_default ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface' }} flex items-center justify-center">
 <span class="material-symbols-outlined text-[22px]">home</span>
 </div>
 <div>
 <div class="flex items-center gap-2">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">المنزل</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ $address->label }}</span>
+@if($address->is_default)
 <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">العنوان الرئيسي</span>
+@endif
 </div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">المنصورة، حي الزهور</span>
-</div>
-</div>
-<div class="flex items-center gap-1">
-<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all flex items-center justify-center" title="تعديل" type="button">
-<span class="material-symbols-outlined text-[18px]">edit</span>
-</button>
+<span class="font-body-sm text-body-sm text-on-surface-variant">{{ trim(($profile?->area ?? '') . '، ' . ($profile?->city ?? ''), '، ') }}</span>
 </div>
 </div>
-<p class="font-body-md text-body-md text-on-surface">شارع سعد زغلول، فيلا 42، بالقرب من مسجد الزهور الكبير. الرمز البريدي: 35511.</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface">{{ $address->address }}</p>
 <div class="flex items-center justify-between pt-2">
-<span class="flex items-center gap-1.5 font-label-md text-label-md text-primary font-semibold">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-                معتمد للتوصيل المبرد
-              </span>
-<span class="font-label-sm text-label-sm text-tertiary">آخر طلب: منذ 4 أيام</span>
+<span class="flex items-center gap-1.5 font-label-md text-label-md text-primary font-semibold" dir="ltr">{{ $address->phone ?: $user->phone }}</span>
+<span class="font-label-sm text-label-sm text-tertiary">{{ dw_date($address->updated_at, 'Y-m-d') }}</span>
 </div>
 </div>
-<!-- Secondary Work Card -->
-<div class="relative bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md shadow-sm">
-<div class="flex items-start justify-between">
-<div class="flex items-center gap-space-sm">
-<div class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface flex items-center justify-center">
-<span class="material-symbols-outlined text-[22px]">apartment</span>
-</div>
-<div>
-<div class="flex items-center gap-2">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">مقر العمل</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">المنصورة، شارع قناة السويس</span>
-</div>
-</div>
-<div class="flex items-center gap-1">
-<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all flex items-center justify-center" title="تعديل" type="button">
-<span class="material-symbols-outlined text-[18px]">edit</span>
-</button>
-<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-error hover:bg-surface-container transition-all flex items-center justify-center" title="حذف" type="button">
-<span class="material-symbols-outlined text-[18px]">delete</span>
-</button>
-</div>
-</div>
-<p class="font-body-md text-body-md text-on-surface">برج النيل، الطابق 18، شركة الحلول الرقمية، استلام من الاستقبال الرئيسي.</p>
-<div class="flex items-center justify-between pt-2">
-<button class="font-label-md text-label-md text-primary font-bold hover:underline" type="button">
-                تعيين كعنوان رئيسي
-              </button>
-<span class="font-label-sm text-label-sm text-tertiary">التسليم 9 ص - 5 م</span>
-</div>
-</div>
-</div>
-<!-- Static Delivery Location Preview -->
-<div class="w-full flex flex-col gap-2">
-<span class="font-label-lg text-label-lg font-bold text-on-surface">نطاق التغطية الصيدلانية السريعة لعنوانك الرئيسي</span>
-<div class="w-full h-44 rounded-xl bg-cover bg-center overflow-hidden relative shadow-inner" data-location="Al Malqa, Mansoura, Egypt" style="background-image: url('{{ asset('assets/photo-placeholder.svg') }}')">
-<div class="absolute inset-0 bg-inverse-surface/10 flex items-center justify-center">
-<span class="px-4 py-2 rounded-xl bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-md text-label-md shadow-md flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[20px]">local_shipping</span>
-                توصيل خلال أقل من 45 دقيقة من أقرب صيدلية مناوبة بالزهور
-              </span>
-</div>
-</div>
-</div>
+@empty
+<div class="md:col-span-2 p-space-lg rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">لا توجد عناوين مسجلة بعد. يُضاف العنوان تلقائياً عند إتمام أول طلب توصيل.</div>
+@endforelse
 </div>
 </section>
 <!-- TAB 3: Security & Password Content -->
@@ -349,44 +317,48 @@
 <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">إدارة كلمة المرور وحماية الحساب</h2>
 <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">تأكد من اختيار كلمة مرور معقدة لحماية سجلاتك الطبية ووصفاتك الصيدلانية المحفوظة.</p>
 </div>
-<div class="max-w-2xl flex flex-col gap-space-md">
+<form class="max-w-2xl flex flex-col gap-space-md" method="POST" action="{{ route('patient.profile.password') }}">
+@csrf
+@method('PUT')
 <div class="flex flex-col gap-2">
 <label class="font-label-lg text-label-lg text-on-surface font-semibold" for="current-pwd">كلمة المرور الحالية</label>
 <div class="relative flex items-center">
-<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="current-pwd" placeholder="••••••••••••" type="password"/>
+<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="current-pwd" name="current_password" placeholder="••••••••••••" required type="password"/>
 <button class="absolute left-3 text-tertiary hover:text-on-surface flex items-center" onclick="togglePasswordVisibility('current-pwd')" type="button">
 <span class="material-symbols-outlined text-[20px]">visibility</span>
 </button>
 </div>
+@error('current_password')<span class="font-body-sm text-body-sm text-error">{{ $message }}</span>@enderror
 </div>
 <div class="flex flex-col gap-2">
 <label class="font-label-lg text-label-lg text-on-surface font-semibold" for="new-pwd">كلمة المرور الجديدة</label>
 <div class="relative flex items-center">
-<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="new-pwd" placeholder="8 أحرف كحد أدنى تشمل أرقاماً ورموزاً" type="password"/>
+<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="new-pwd" name="password" placeholder="8 أحرف كحد أدنى" required type="password"/>
 <button class="absolute left-3 text-tertiary hover:text-on-surface flex items-center" onclick="togglePasswordVisibility('new-pwd')" type="button">
 <span class="material-symbols-outlined text-[20px]">visibility</span>
 </button>
 </div>
+@error('password')<span class="font-body-sm text-body-sm text-error">{{ $message }}</span>@enderror
 </div>
 <div class="flex flex-col gap-2">
 <label class="font-label-lg text-label-lg text-on-surface font-semibold" for="confirm-pwd">تأكيد كلمة المرور الجديدة</label>
 <div class="relative flex items-center">
-<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="confirm-pwd" placeholder="أعد كتابة كلمة المرور الجديدة" type="password"/>
+<input class="w-full h-12 px-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="confirm-pwd" name="password_confirmation" placeholder="أعد كتابة كلمة المرور الجديدة" required type="password"/>
 <button class="absolute left-3 text-tertiary hover:text-on-surface flex items-center" onclick="togglePasswordVisibility('confirm-pwd')" type="button">
 <span class="material-symbols-outlined text-[20px]">visibility</span>
 </button>
 </div>
 </div>
-<!-- Password Guidelines List -->
+<button class="self-start px-6 py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-bold hover:bg-secondary transition-all" type="submit">تحديث كلمة المرور</button>
 <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
 <span class="font-label-md text-label-md font-bold text-on-surface">إرشادات الأمان الطبي لمنصة دوائي:</span>
 <ul class="flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm pr-4 list-disc">
 <li>استخدم مزيجاً من الحروف الكبيرة والصغيرة والأرقام والرموز الخاصة.</li>
 <li>لا تشارك كلمة المرور مع أي شخص بما في ذلك موظفي الدعم أو التوصيل.</li>
-<li>يتم تسجيل الخروج التلقائي عند انعدام النشاط لمدة 30 يوماً حفاظاً على خصوصية ملفك.</li>
+<li>تسجيل الخروج متاح من زر الخروج في أعلى الصفحة في أي وقت.</li>
 </ul>
 </div>
-</div>
+</form>
 </div>
 </section>
 <!-- TAB 4: Notification Preferences Content -->
@@ -394,7 +366,7 @@
 <div class="bg-surface-container-lowest rounded-xl p-space-lg lg:p-space-xl shadow-sm flex flex-col gap-space-lg">
 <div>
 <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">تفضيلات التنبيهات والإشعارات</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">تحكم في كيفية استلام تنبيهات تحضير الوصفات، حركة مندوب التوصيل، والتذكير بمواعيد تجديد الأدوية الدورية.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">هذه التفضيلات قيد التفعيل: إشعارات الطلبات والوصفات تصل حالياً داخل التطبيق فقط.</p>
 </div>
 <div class="flex flex-col gap-space-md">
 <!-- Notification Option 1 -->
@@ -403,11 +375,11 @@
 <span class="material-symbols-outlined text-primary text-[24px] mt-0.5">sms</span>
 <div class="flex flex-col">
 <span class="font-label-lg text-label-lg font-bold text-on-surface">إشعارات الرسائل النصية القصيرة (SMS)</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">استلام كود استلام الدواء وتحديثات الشحن المباشرة على هاتفك المسجل (01012345678).</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">استلام كود استلام الدواء وتحديثات الشحن المباشرة على هاتفك المسجل ({{ $user->phone }}).</span>
 </div>
 </div>
 <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-<input checked="" class="sr-only peer" type="checkbox"/>
+<input checked="" class="sr-only peer" type="checkbox" disabled/>
 <div class="w-12 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
 </label>
 </div>
@@ -421,7 +393,7 @@
 </div>
 </div>
 <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-<input checked="" class="sr-only peer" type="checkbox"/>
+<input checked="" class="sr-only peer" type="checkbox" disabled/>
 <div class="w-12 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
 </label>
 </div>
@@ -435,7 +407,7 @@
 </div>
 </div>
 <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-<input checked="" class="sr-only peer" type="checkbox"/>
+<input checked="" class="sr-only peer" type="checkbox" disabled/>
 <div class="w-12 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
 </label>
 </div>
@@ -449,24 +421,23 @@
 </div>
 </div>
 <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-<input class="sr-only peer" type="checkbox"/>
+<input class="sr-only peer" type="checkbox" disabled/>
 <div class="w-12 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
 </label>
 </div>
 </div>
 </div>
 </section>
-<!-- Global Form Action Bar -->
 <div class="sticky bottom-4 z-40 bg-surface-container-lowest/95 backdrop-blur-md rounded-xl p-space-md shadow-xl flex flex-col-reverse sm:flex-row items-center justify-between gap-space-md">
 <div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md w-full sm:w-auto">
 <span class="material-symbols-outlined text-[18px] text-tertiary">lock</span>
-<span>بياناتك الصحية مشفرة بالكامل طبقاً لمعايير الهيئة العامة للغذاء والدواء.</span>
+<span>تعديلاتك تُحفظ في قاعدة بيانات دوائي مباشرة بعد الضغط على حفظ.</span>
 </div>
 <div class="flex items-center gap-space-sm w-full sm:w-auto justify-end">
-<button class="w-full sm:w-auto px-6 py-3 rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg font-semibold hover:bg-surface-container-high transition-all" type="button">
+<a class="w-full sm:w-auto px-6 py-3 rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg font-semibold hover:bg-surface-container-high transition-all text-center" href="{{ route('patient.profile') }}">
           إلغاء التغييرات
-        </button>
-<button class="w-full sm:w-auto px-8 py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-bold hover:bg-secondary transition-all shadow-md flex items-center justify-center gap-2" id="save-button" type="button">
+        </a>
+<button class="w-full sm:w-auto px-8 py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-bold hover:bg-secondary transition-all shadow-md flex items-center justify-center gap-2" form="profile-form" id="save-button" type="submit">
 <span class="material-symbols-outlined text-[20px]">check_circle</span>
           حفظ التعديلات
         </button>
@@ -513,27 +484,6 @@
     }
 
     // Feedback Notification on Save
-    const saveButton = document.getElementById('save-button');
-    if (saveButton) {
-      saveButton.addEventListener('click', () => {
-        const originalContent = saveButton.innerHTML;
-        saveButton.innerHTML = `<span class="material-symbols-outlined text-[20px] animate-spin">sync</span> جاري الحفظ...`;
-        saveButton.disabled = true;
-
-        setTimeout(() => {
-          saveButton.innerHTML = `<span class="material-symbols-outlined text-[20px]">done_all</span> تم الحفظ بنجاح!`;
-          saveButton.classList.remove('bg-primary-container');
-          saveButton.classList.add('bg-tertiary');
-          
-          setTimeout(() => {
-            saveButton.innerHTML = originalContent;
-            saveButton.classList.remove('bg-tertiary');
-            saveButton.classList.add('bg-primary-container');
-            saveButton.disabled = false;
-          }, 2000);
-        }, 800);
-      });
-    }
   </script>
 </div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-2px_12px_rgba(23,23,23,0.03)]"><div class="max-w-[1280px] mx-auto px-gutter-mobile lg:px-margin py-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-center sm:text-right"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-primary font-bold">دوائي</span><span class="font-body-sm text-body-sm text-on-surface-variant">– رعاية صحية في متناول يدك</span></div><p class="font-body-sm text-body-sm text-on-surface-variant m-0">جميع الحقوق محفوظة © لمنصة دوائي - رعاية صحية في متناول يدك</p></div></footer>
 @endsection

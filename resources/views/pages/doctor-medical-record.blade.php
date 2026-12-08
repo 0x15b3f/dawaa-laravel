@@ -14,7 +14,7 @@
 <div class="flex items-start sm:items-center gap-space-md">
 <div class="relative flex-shrink-0">
 <div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center text-primary font-headline-md text-headline-md font-bold">
-            أس
+            {{ mb_substr($patient->name, 0, 1) }}
           </div>
 <span class="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-surface-container-lowest flex items-center justify-center text-white text-[10px]">
 <span class="material-symbols-outlined text-[12px]">check</span>
@@ -22,29 +22,22 @@
 </div>
 <div class="flex flex-col min-w-0">
 <div class="flex flex-wrap items-center gap-space-xs">
-<h1 class="font-headline-md text-headline-md text-on-surface font-bold">أحمد عبد الله عبد الرحمن</h1>
-<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md">
-              ملف: #MED-88402
-            </span>
-<span class="px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md font-semibold">
-              O+ فصيلة الدم
-            </span>
+<div class="flex flex-wrap items-center gap-space-xs">
+<h1 class="font-headline-md text-headline-md text-on-surface font-bold">{{ $patient->name }}</h1>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md" dir="ltr">ملف: #MED-{{ str_pad((string) $patient->id, 5, '0', STR_PAD_LEFT) }}</span>
+<span class="px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md font-semibold">{{ $patient->patientProfile?->blood_type ?: 'فصيلة غير محددة' }}</span>
 </div>
 <div class="flex flex-wrap items-center gap-x-space-md gap-y-1 text-on-surface-variant font-body-sm text-body-sm mt-1">
 <span class="flex items-center gap-1">
 <span class="material-symbols-outlined text-[16px] text-tertiary">cake</span>
-              36 سنة (ذكر)
-            </span>
-<span class="w-1 h-1 rounded-full bg-surface-container-highest"></span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px] text-tertiary">badge</span>
-              هوية وطنية: 1098****32
-            </span>
+{{ $patient->patientProfile?->birth_date ? (\Illuminate\Support\Carbon::parse($patient->patientProfile->birth_date)->age . ' سنة') : 'العمر غير مسجل' }} ({{ $patient->patientProfile?->gender === 'female' ? 'أنثى' : ($patient->patientProfile?->gender === 'male' ? 'ذكر' : 'غير محدد') }})
+</span>
 <span class="w-1 h-1 rounded-full bg-surface-container-highest"></span>
 <span class="flex items-center gap-1">
 <span class="material-symbols-outlined text-[16px] text-tertiary">phone</span>
-              01012345678
-            </span>
+<span dir="ltr">{{ $patient->phone }}</span>
+</span>
+</div>
 </div>
 </div>
 </div>
@@ -64,20 +57,20 @@
 </div>
 </div>
 <!-- CRITICAL CLINICAL ALLERGY BANNER -->
+@if($patient->patientProfile?->allergies && ! str_contains(mb_strtolower($patient->patientProfile->allergies), 'لا يوجد'))
 <div class="w-full bg-error-container/40 rounded-xl p-space-md flex items-start gap-space-sm">
 <div class="w-9 h-9 rounded-lg bg-error text-on-error flex items-center justify-center flex-shrink-0 mt-0.5">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">warning</span>
 </div>
 <div class="flex flex-col flex-grow">
 <div class="flex items-center gap-space-xs">
-<span class="font-label-lg text-label-lg text-on-error-container font-bold">تنبيه طبي سريري عاجل: حساسية مؤكدة تجاه البنسلين (Penicillin Allergy)</span>
+<span class="font-label-lg text-label-lg text-on-error-container font-bold">تنبيه طبي سريري: حساسية مسجلة</span>
 <span class="px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-label-sm">حرج للغاية</span>
 </div>
-<p class="font-body-sm text-body-sm text-on-error-container/90 mt-0.5">
-          يمنع منعاً باتاً وصف أو صرف أي من مشتقات البيتا لاكتام (أموكسيسيلين، أوجمنتين، سيفالوسبورين) دون إجراء فحص البدائل الآمنة المعتمدة. نظام الفحص الآلي مفعّل بالكامل.
-        </p>
+<p class="font-body-sm text-body-sm text-on-error-container/90 mt-0.5">{{ $patient->patientProfile->allergies }}</p>
 </div>
 </div>
+@endif
 </section>
 <!-- NAVIGATION TABS -->
 <section class="w-full bg-surface-container-lowest rounded-2xl shadow-sm p-space-xs">
@@ -85,7 +78,7 @@
 <button class="px-space-md py-space-sm rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-space-xs whitespace-nowrap shadow-sm" type="button">
 <span class="material-symbols-outlined text-[18px]">stethoscope</span>
 <span>التشخيصات والزيارات الطبية</span>
-<span class="px-2 py-0.5 rounded-full bg-white/20 font-label-sm text-label-sm">4</span>
+<span class="px-2 py-0.5 rounded-full bg-white/20 font-label-sm text-label-sm">{{ number_format($prescriptions->count()) }}</span>
 </button>
 <button class="px-space-md py-space-sm rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors font-label-lg text-label-lg flex items-center gap-space-xs whitespace-nowrap" type="button">
 <span class="material-symbols-outlined text-[18px]">medication</span>
@@ -118,64 +111,38 @@
 </div>
 <!-- Timeline Items Container -->
 <div class="flex flex-col gap-space-md relative mt-space-xs">
-<!-- Recent Diagnosis (Active) -->
-<div class="relative flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-low/70 transition-all hover:shadow-md">
-<div class="flex flex-wrap items-center justify-between gap-space-xs">
-<div class="flex items-center gap-space-xs">
-<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-bold">
-                  تشخيص معتمد نشط
-                </span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">العيادة الباطنية الأولى</span>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">calendar_today</span>
-                24 مايو 2024
-              </span>
-</div>
-<div class="flex items-center justify-between mt-1">
-<h3 class="font-body-lg text-body-lg text-on-surface font-bold">التهاب حاد في الجيوب الأنفية والمسالك التنفسية العلوية (Acute Sinusitis)</h3>
-<span class="font-label-md text-label-md text-primary font-medium">{{ auth()->user()->name }}</span>
-</div>
-<div class="bg-surface-container-lowest rounded-lg p-space-sm mt-1 text-on-surface font-body-sm text-body-sm">
-<div class="font-label-md text-label-md text-on-surface-variant mb-1">الملاحظات والأعراض السريرية:</div>
-              ارتفاع طفيف بالحرارة (38.1°م)، صداع جبهي، احتقان أنفي متواصل، الحلق محتقن بصورة معتدلة دون علامات لعدوى ثانوية في الصدر. الرئتان نظيفتان بالفحص السماعي.
-            </div>
-<div class="bg-surface-container rounded-lg p-space-sm mt-1 flex flex-col gap-1">
-<span class="font-label-md text-label-md text-primary font-semibold flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">healing</span>
-                الخطة الدوائية المقترحة:
-              </span>
-<p class="font-body-sm text-body-sm text-on-surface">
-                علاج داعم بمضادات الهيستامين (كلاريتين)، وبنادول إكسترا عند اللزوم لتسكين الصداع والحرارة، مع بخاخ ملحي للأنف وتفادي أي مضاد ينتمي للبنسلين.
-              </p>
-</div>
-</div>
-<!-- Past Diagnosis -->
+@forelse($prescriptions as $prescription)
 <div class="relative flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-lowest transition-all hover:bg-surface-container-low/50">
 <div class="flex flex-wrap items-center justify-between gap-space-xs">
 <div class="flex items-center gap-space-xs">
-<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">
-                  مكتمل / مستقر
-                </span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">عيادة الجهاز الهضمي</span>
+<span class="px-2.5 py-0.5 rounded-full border font-label-sm text-label-sm font-bold {{ dw_status_class($prescription->status) }}">{{ dw_status_label($prescription->status) }}</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" dir="ltr">{{ $prescription->code }}</span>
 </div>
 <span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
 <span class="material-symbols-outlined text-[14px]">calendar_today</span>
-                10 يناير 2024
-              </span>
+{{ dw_date($prescription->created_at, 'Y-m-d h:i A') }}
+</span>
 </div>
 <div class="flex items-center justify-between mt-1">
-<h3 class="font-body-lg text-body-lg text-on-surface font-semibold">التهاب المعدة وارتجاع المريء الخفيف (GERD / Mild Gastritis)</h3>
-<span class="font-label-md text-label-md text-tertiary">د. محمود الشريف</span>
+<h3 class="font-body-lg text-body-lg text-on-surface font-bold">{{ $prescription->diagnosis ?: 'بدون تشخيص مسجل' }}</h3>
+<span class="font-label-md text-label-md text-tertiary">{{ $prescription->doctor->name }}</span>
 </div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
-              أعراض حرقة فم المعدة مع حموضة ليلية. تم فحص جرثومة المعدة H. Pylori وكانت النتيجة سلبية.
-            </p>
-<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-label-md text-label-md">
-<span class="material-symbols-outlined text-[16px] text-emerald-600">check_circle</span>
-<span>تم وصف أوميبرازول 20 ملغ لمدة أسبوعين مع تحسن سريري ملحوظ.</span>
+@if($prescription->notes)
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">{{ $prescription->notes }}</p>
+@endif
+<div class="bg-surface-container rounded-lg p-space-sm mt-1 flex flex-col gap-1">
+<span class="font-label-md text-label-md text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">healing</span>
+                الخطة الدوائية:
+              </span>
+@foreach($prescription->items as $item)
+<p class="font-body-sm text-body-sm text-on-surface">{{ $item->medicine_name }} — {{ $item->dose }} — {{ $item->duration }}@if($item->instructions) · {{ $item->instructions }}@endif</p>
+@endforeach
 </div>
 </div>
+@empty
+<div class="p-space-md rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">لا توجد وصفات مسجلة لهذا المريض بعد.</div>
+@endforelse
 </div>
 </section>
 <!-- INTEGRATED PRESCRIPTION & TREATMENT PLAN BUILDER FORM -->
@@ -194,80 +161,87 @@
             نظام التحقق الذكي: نشط
           </span>
 </div>
-<form class="flex flex-col gap-space-md" onsubmit="event.preventDefault(); alert('تم اعتماد الخطة العلاجية والوصفة الطبية بنجاح وإرسالها لصيدليات دوائي المعتمدة للمريض أحمد عبد الله عبد الرحمن.');">
+<form class="flex flex-col gap-space-md" method="POST" action="{{ route('doctor.prescriptions.store', $patient) }}">
+@csrf
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-<!-- Patient Auto-selected -->
 <div class="flex flex-col gap-1">
 <label class="font-label-md text-label-md text-on-surface-variant">المريض المستفيد</label>
 <div class="h-12 px-space-md rounded-xl bg-surface-container-low flex items-center justify-between text-on-surface font-label-lg text-label-lg">
-<span class="font-semibold">أحمد عبد الله عبد الرحمن (#MED-88402)</span>
+<span class="font-semibold">{{ $patient->name }} <span dir="ltr">(#MED-{{ str_pad((string) $patient->id, 5, '0', STR_PAD_LEFT) }})</span></span>
 <span class="material-symbols-outlined text-emerald-600 text-[18px]">verified_user</span>
 </div>
 </div>
-<!-- Linked Diagnosis -->
 <div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface-variant">التشخيص السريري المرتبط</label>
+<label class="font-label-md text-label-md text-on-surface-variant" for="diagnosis">التشخيص السريري</label>
 <div class="relative">
-<select class="w-full h-12 px-space-md rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg focus:outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer">
-<option selected="">التهاب حاد في الجيوب الأنفية والمسالك التنفسية (24 مايو 2024)</option>
-<option>متابعة روتينية / استشارة دورية عامة</option>
-<option>ارتجاع المريء الخفيف (10 يناير 2024)</option>
-</select>
-<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+<input class="w-full h-12 px-space-md rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg focus:outline-none focus:ring-2 focus:ring-primary" id="diagnosis" list="diagnosis-list" name="diagnosis" required type="text" value="{{ old('diagnosis') }}"/>
+<datalist id="diagnosis-list">
+@foreach($diagnoses as $diagnosis)
+<option value="{{ $diagnosis }}"></option>
+@endforeach
+</datalist>
 </div>
 </div>
 </div>
-<!-- Medication Search Input with Smart Allergy Block Trigger -->
 <div class="flex flex-col gap-1">
 <div class="flex items-center justify-between">
-<label class="font-label-md text-label-md text-on-surface-variant">إضافة دواء من قاعدة أدوية دوائي</label>
+<label class="font-label-md text-label-md text-on-surface-variant" for="medicine_name">الدواء الموصوف</label>
 <span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
 <span class="material-symbols-outlined text-[14px]">shield</span>
                 فحص فوري ضد الحساسية
               </span>
 </div>
 <div class="relative">
-<input class="w-full h-12 pr-11 pl-space-md rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="med-search" placeholder="ابحث باسم الدواء التجاري أو العلمي..." type="text" value="بنادول إكسترا (Panadol Extra 500mg/65mg)"/>
+<input class="w-full h-12 pr-11 pl-space-md rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="medicine_name" list="medicine-list" name="medicine_name" placeholder="ابحث باسم الدواء التجاري أو المادة الفعالة" required type="text" value="{{ old('medicine_name') }}"/>
 <span class="material-symbols-outlined absolute right-3 top-3 text-tertiary text-[22px]">search</span>
 </div>
-<!-- Quick Chips for common safe meds -->
-<div class="flex flex-wrap items-center gap-space-xs mt-1">
-<span class="font-label-sm text-label-sm text-on-surface-variant">مقترحات آمنة:</span>
-<button class="px-2 py-0.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" onclick="document.getElementById('med-search').value='كلاريتين 10 ملغ (Loratadine)'" type="button">كلاريتين 10 ملغ</button>
-<button class="px-2 py-0.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" onclick="document.getElementById('med-search').value='أوميبرازول 20 ملغ (Omeprazole)'" type="button">أوميبرازول 20 ملغ</button>
-<button class="px-2 py-0.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors" onclick="document.getElementById('med-search').value='فيتامين د3 50,000 وحدة دولية'" type="button">فيتامين د3</button>
-<button class="px-2 py-0.5 rounded-lg bg-error-container text-error font-label-sm text-label-sm line-through hover:opacity-80" onclick="alert('تنبيه الأمان السريري: تم حظر Amoxicillin آلياً نظراً لحساسية البنسلين الموثقة للمريض.')" type="button">أموكسيسيلين (محظور)</button>
+<datalist id="medicine-list">
+@foreach($medicines as $medicine)
+<option value="{{ $medicine->displayName() }}"></option>
+@endforeach
+</datalist>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant" for="medicine_id">ربط بدليل الأدوية (اختياري)</label>
+<div class="relative">
+<select class="w-full h-12 px-space-md rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg focus:outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer" id="medicine_id" name="medicine_id">
+<option value="">بدون ربط</option>
+@foreach($medicines as $medicine)
+<option value="{{ $medicine->id }}" @selected((string) old('medicine_id') === (string) $medicine->id)>{{ $medicine->displayName() }}</option>
+@endforeach
+</select>
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
 </div>
 </div>
-<!-- Dosage, Frequency, and Duration -->
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
 <div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface-variant">الجرعة والتكرار</label>
-<input class="h-12 px-space-md rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" type="text" value="قرص واحد مرتين إلى 3 مرات يومياً عند الحاجة"/>
+<label class="font-label-md text-label-md text-on-surface-variant" for="dose">الجرعة والتكرار</label>
+<input class="h-12 px-space-md rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="dose" name="dose" required type="text" value="{{ old('dose') }}"/>
 </div>
 <div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface-variant">مدة الاستخدام</label>
+<label class="font-label-md text-label-md text-on-surface-variant" for="duration">مدة الاستخدام</label>
 <div class="relative">
-<select class="w-full h-12 px-space-md rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg focus:outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer">
-<option selected="">5 أيام (أو حتى زوال الأعراض)</option>
-<option>7 أيام</option>
-<option>14 يوماً</option>
-<option>30 يوماً (علاج شهري)</option>
+<select class="w-full h-12 px-space-md rounded-xl bg-surface-container text-on-surface font-label-lg text-label-lg focus:outline-none focus:ring-2 focus:ring-primary appearance-none cursor-pointer" id="duration" name="duration" required>
+@foreach($durations as $duration)
+<option value="{{ $duration }}" @selected(old('duration') === $duration)>{{ $duration }}</option>
+@endforeach
 </select>
 <span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
 </div>
 </div>
 </div>
-<!-- Instructions for Patient & Pharmacist -->
 <div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface-variant">تعليمات الطبيب للمريض والصيدلي</label>
-<textarea class="w-full p-space-md rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="اكتب تعليمات الاستخدام الخاصة، التوقيت مع الطعام، أو إرشادات الاستلام..." rows="3">يؤخذ بعد الطعام مباشرة مع كوب ماء كامل. لا تتجاوز 6 أقراص خلال 24 ساعة. إذا استمرت آلام الجيوب الأنفية أكثر من 5 أيام يرجى مراجعة العيادة لإعادة التقييم.</textarea>
+<label class="font-label-md text-label-md text-on-surface-variant" for="instructions">تعليمات الطبيب للمريض والصيدلي</label>
+<textarea class="w-full p-space-md rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="instructions" name="instructions" placeholder="اكتب تعليمات الاستخدام الخاصة، التوقيت مع الأكل، ومتى يجب إيقاف الدواء." rows="3">{{ old('instructions') }}</textarea>
 </div>
-<!-- Submission Actions -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant" for="notes">ملاحظات داخلية (اختياري)</label>
+<input class="h-12 px-space-md rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="notes" name="notes" type="text" value="{{ old('notes') }}"/>
+</div>
 <div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xs">
 <div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
 <span class="material-symbols-outlined text-emerald-600 text-[18px]">verified</span>
-<span>الرمز الإلكتروني للوصفة يولد تلقائياً ويحمى بالبصمة الرقمية للترخيص الطبي.</span>
+<span>الحساسية المسجلة للمريض: {{ $patient->patientProfile?->allergies ?: 'لا يوجد' }}</span>
 </div>
 <div class="flex items-center gap-space-xs w-full sm:w-auto">
 <button class="w-full sm:w-auto px-space-xl py-space-sm rounded-xl bg-primary text-on-primary hover:bg-secondary transition-colors font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-md" type="submit">
@@ -281,141 +255,88 @@
 </div>
 <!-- RIGHT COLUMN (4 COLS): LINKED PRESCRIPTIONS, DISPENSING ORDERS & CLINICAL STATS -->
 <div class="lg:col-span-4 flex flex-col gap-space-lg">
-<!-- ASSOCIATED PHARMACY ORDERS (#ORD-9304, #ORD-9281) -->
+<!-- ASSOCIATED PHARMACY ORDERS -->
 <section class="bg-surface-container-lowest rounded-2xl shadow-sm p-space-lg flex flex-col gap-space-md">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-space-xs">
 <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
 <span class="material-symbols-outlined text-[20px]">local_shipping</span>
 </div>
-<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">الطلبات والوصفات المصروفة</h2>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">طلبات الصرف من الصيدليات</h2>
 </div>
 <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-bold">
-            2 طلب
+            {{ number_format($orders->count()) }} طلب
           </span>
 </div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-          سجل الصرف الفعلي للمريض من خلال شبكة صيدليات منصة «دوائي» المعتمدة:
-        </p>
 <div class="flex flex-col gap-space-sm">
-<!-- Order #ORD-9304 -->
+@forelse($orders as $order)
 <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs hover:bg-surface-container transition-colors">
 <div class="flex items-center justify-between">
-<span class="font-label-lg text-label-lg text-primary font-bold">طلب رقم: #ORD-9304</span>
-<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold flex items-center gap-1">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                تم الاستلام
-              </span>
+<span class="font-label-lg text-label-lg text-primary font-bold" dir="ltr">#{{ $order->code }}</span>
+<span class="px-2.5 py-0.5 rounded-full border font-label-sm text-label-sm font-semibold {{ dw_status_class($order->status) }}">{{ dw_status_label($order->status) }}</span>
 </div>
 <div class="flex items-center justify-between text-on-surface font-label-md text-label-md">
 <span class="flex items-center gap-1 text-on-surface-variant">
 <span class="material-symbols-outlined text-[16px]">storefront</span>
-                صيدلية صيدلية الشفاء (فرع المنصورة)
+                {{ $order->pharmacy->name }}
               </span>
-<span class="text-tertiary">24 مايو 2024</span>
+<span class="text-tertiary">{{ dw_date($order->created_at, 'Y-m-d') }}</span>
 </div>
 <div class="text-on-surface font-body-sm text-body-sm bg-surface-container-lowest p-2 rounded-lg mt-1">
-              بنادول إكسترا (Panadol Extra) + بخاخ أنف ملحي سينومارين.
+              {{ $order->items->pluck('medicine_name')->join(' + ') }}
             </div>
 <div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant mt-0.5">
-<span>كود التوثيق الطبي: <strong class="text-on-surface">RX-8402-A</strong></span>
-<span class="text-emerald-700 font-medium">مستلم شخصياً</span>
+<span>الإجمالي: <strong class="text-on-surface">{{ dw_money($order->total) }}</strong></span>
+<span>{{ $order->fulfillment === 'delivery' ? 'توصيل منزلي' : 'استلام شخصي' }}</span>
 </div>
 </div>
-<!-- Order #ORD-9281 -->
-<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs hover:bg-surface-container transition-colors">
-<div class="flex items-center justify-between">
-<span class="font-label-lg text-label-lg text-on-surface font-bold">طلب رقم: #ORD-9281</span>
-<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold flex items-center gap-1">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
-                مكتمل ومغلق
-              </span>
-</div>
-<div class="flex items-center justify-between text-on-surface font-label-md text-label-md">
-<span class="flex items-center gap-1 text-on-surface-variant">
-<span class="material-symbols-outlined text-[16px]">storefront</span>
-                صيدلية الدواء المتميزة
-              </span>
-<span class="text-tertiary">11 يناير 2024</span>
-</div>
-<div class="text-on-surface font-body-sm text-body-sm bg-surface-container-lowest p-2 rounded-lg mt-1">
-              كبسولات أوميبرازول 20 ملغ (28 كبسولة).
-            </div>
-<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant mt-0.5">
-<span>كود التوثيق الطبي: <strong class="text-on-surface">RX-7719-D</strong></span>
-<span class="text-on-surface-variant">توصيل منزلي</span>
-</div>
-</div>
+@empty
+<div class="p-space-md rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">لا توجد طلبات صرف مسجلة لهذا المريض.</div>
+@endforelse
 </div>
 </section>
 <!-- PATIENT VITALS & COMPLIANCE SUMMARY -->
 <section class="bg-surface-container-lowest rounded-2xl shadow-sm p-space-lg flex flex-col gap-space-md">
 <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold flex items-center gap-space-xs">
 <span class="material-symbols-outlined text-primary text-[20px]">monitor_heart</span>
-<span>المؤشرات الحيوية والالتزام</span>
+<span>ملخص سريري سريع</span>
 </h3>
-<!-- Vitals Metric Cards -->
 <div class="grid grid-cols-2 gap-space-sm">
 <div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">ضغط الدم</span>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">118/76</span>
-<span class="font-label-sm text-label-sm text-emerald-600">مثالي وطبيعي</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">عدد الوصفات</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">{{ number_format($prescriptions->count()) }}</span>
 </div>
 <div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">معدل النبض</span>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">72 <span class="font-label-sm text-label-sm font-normal">ن/د</span></span>
-<span class="font-label-sm text-label-sm text-emerald-600">منتظم</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">آخر زيارة</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">{{ $prescriptions->first() ? dw_date($prescriptions->first()->created_at, 'Y-m-d') : '—' }}</span>
 </div>
 <div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">كتلة الجسم (BMI)</span>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">24.2</span>
-<span class="font-label-sm text-label-sm text-emerald-600">ضمن المعدل الصحي</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">فصيلة الدم</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">{{ $patient->patientProfile?->blood_type ?: 'غير محدد' }}</span>
 </div>
 <div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col">
-<span class="font-label-sm text-label-sm text-on-surface-variant">الالتزام بالجرعات</span>
-<span class="font-headline-sm text-headline-sm text-primary font-bold mt-1">94%</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">عبر تطبيق دوائي</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">طلبات الصرف</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold mt-1">{{ number_format($orders->count()) }}</span>
 </div>
 </div>
-<!-- Adherence Sparkline/Progress visualization -->
 <div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
-<div class="flex items-center justify-between text-label-sm font-label-sm">
-<span class="text-on-surface-variant">معدل تناول العلاج بانتظام (آخر 30 يوم)</span>
-<span class="text-emerald-700 font-bold">ممتاز</span>
-</div>
-<!-- Inline Minimal SVG Bar Chart -->
-<svg class="w-full h-9 overflow-visible text-primary" viewbox="0 0 240 36">
-<rect class="fill-surface-container-highest" height="28" rx="3" width="16" x="0" y="8"></rect>
-<rect fill="currentColor" height="32" opacity="0.85" rx="3" width="16" x="24" y="4"></rect>
-<rect fill="currentColor" height="26" opacity="0.85" rx="3" width="16" x="48" y="10"></rect>
-<rect fill="currentColor" height="34" rx="3" width="16" x="72" y="2"></rect>
-<rect fill="currentColor" height="30" opacity="0.85" rx="3" width="16" x="96" y="6"></rect>
-<rect fill="currentColor" height="32" rx="3" width="16" x="120" y="4"></rect>
-<rect fill="currentColor" height="28" opacity="0.75" rx="3" width="16" x="144" y="8"></rect>
-<rect fill="currentColor" height="34" rx="3" width="16" x="168" y="2"></rect>
-<rect fill="currentColor" height="32" rx="3" width="16" x="192" y="4"></rect>
-<rect fill="currentColor" height="34" rx="3" width="16" x="216" y="2"></rect>
-</svg>
-<div class="flex justify-between text-[11px] text-tertiary">
-<span>قبل 4 أسابيع</span>
-<span>الأسبوع الحالي</span>
-</div>
+<span class="text-on-surface-variant font-label-sm">تاريخ التسجيل في المنصة</span>
+<span class="font-body-sm text-on-surface">{{ dw_date($patient->created_at, 'Y-m-d') }}</span>
 </div>
 </section>
 <!-- CLINICAL NOTES & FAST SHARING -->
 <section class="bg-surface-container-lowest rounded-2xl shadow-sm p-space-lg flex flex-col gap-space-sm">
 <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold flex items-center gap-space-xs">
 <span class="material-symbols-outlined text-primary text-[20px]">assignment</span>
-<span>الملاحظات الإكلينيكية الخاصة</span>
+<span>الحساسيات والأمراض المزمنة المسجلة</span>
 </h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-          المريض متجاوب وملتزم بالتوجيهات الطبية، ينصح دائماً بالتأكيد عليه بقراءة ملصق المكونات الصيدلانية لتفادي أي احتواء غير مقصود للبنسلين أو أمبيسيلين.
-        </p>
-<div class="pt-space-xs flex items-center gap-space-xs">
-<button class="w-full py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 transition-colors" type="button">
-<span class="material-symbols-outlined text-[16px]">share</span>
-<span>مشاركة السجل مع طبيب استشاري</span>
-</button>
+<div class="p-space-sm rounded-xl bg-surface-container-low">
+<span class="font-label-md text-label-md text-on-surface-variant">الحساسيات:</span>
+<p class="font-body-sm text-body-sm text-on-surface m-0">{{ $patient->patientProfile?->allergies ?: 'لا توجد حساسية مسجلة.' }}</p>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low">
+<span class="font-label-md text-label-md text-on-surface-variant">الأمراض المزمنة:</span>
+<p class="font-body-sm text-body-sm text-on-surface m-0">{{ $patient->patientProfile?->chronic_conditions ?: 'لا توجد أمراض مزمنة مسجلة.' }}</p>
 </div>
 </section>
 </div>

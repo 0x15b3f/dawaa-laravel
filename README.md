@@ -121,12 +121,49 @@ php artisan test
 - التصميم مأخوذ من صفحات HTML الأصلية كما هي (نفس الـ Tailwind config لكل صفحة)، والـ CSS والخطوط زي الأصل.
 - اللوحات الأربعة (المريض، الطبيب، الصيدلية، الإدارة) مربوطة بالبيانات الحقيقية: كل الأرقام والعدادات والقوائم بتتحسب من قاعدة البيانات، بما فيها صفحة طلبات الصيدلية والفلاتر بتاعتها، وقائمة الطلبات والوصفات في لوحة الإدارة، والمخزون المنخفض، ومخطط الطلبات الأسبوعي.
 - الصور: كل الصور والشعارات محلية في `public/assets` (شعار دوائي، أفاتار، صورة بديلة) ومفيش أي رابط خارجي، فمفيش صور مكسورة.
-- لسه محتاجة ربط بالبيانات: صفحة الملف الطبي للمريض (`patient-profile`)، وسجل المريض عند الطبيب (`doctor-medical-record`)، وصفحة تفاصيل الطلب (`patient-order-details`) — دول لسه محتوى تجريبي ثابت.
+- صفحة الملف الشخصي للمريض (`patient-profile`) مربوطة بالبيانات: الاسم والهاتف والبريد وتاريخ الميلاد وفصيلة الدم والحساسيات والأمراض المزمنة والعناوين، والفورم بيحفظ فعلاً في قاعدة البيانات، وفورم تغيير كلمة المرور شغال.
+- صفحة تفاصيل الطلب (`patient-order-details`) بتعرض بيانات كل طلب نفسه: كود الطلب، الأصناف وأسعارها، الإجمالي ورسوم التوصيل، الصيدلية، المستلم والعنوان، ومسار الحالة من سجل تغييرات الطلب.
+- صفحة سجل المريض عند الطبيب (`doctor-medical-record`) مربوطة بالمريض المختار: بياناته، تنبيه الحساسية، وصفاته وطلباته، وفورم إصدار وصفة جديدة شغال فعلاً وبيحفظ في قاعدة البيانات.
+- كده مفيش أي رقم أو اسم تجريبي ثابت في أي صفحة من الـ23.
+
+## تشغيل المشروع على MySQL محلياً
+
+الخطوات دي هي اللي اتعملت بيها الاختبارات على MySQL 8.0.46 من غير صلاحيات root (كلها جوه `/tmp`):
+
+```bash
+# 1) نزّل mysqld ومكتباته من مرايا Ubuntu jammy
+mkdir -p /tmp/debs && cd /tmp/debs
+M=https://mirrors.edge.kernel.org/ubuntu/pool/main
+curl -O $M/m/mysql-8.0/mysql-server-core-8.0_8.0.46-0ubuntu0.22.04.5_amd64.deb
+curl -O $M/libe/libevent/libevent-2.1-7_2.1.12-stable-1build3_amd64.deb
+curl -O $M/libe/libevent/libevent-core-2.1-7_2.1.12-stable-1build3_amd64.deb
+curl -O $M/libe/libevent/libevent-pthreads-2.1-7_2.1.12-stable-1build3_amd64.deb
+curl -O $M/p/protobuf/libprotobuf-lite23_3.12.4-1ubuntu7.22.04.6_amd64.deb
+curl -O $M/liba/libaio/libaio1_0.3.110-5_amd64.deb
+
+# 2) فك الحزم في مجلد واحد
+for d in *.deb; do dpkg-deb -x "$d" /tmp/mysqlroot; done
+export LD_LIBRARY_PATH=$(find /tmp/mysqlroot -name '*.so*' -printf '%h\n' | sort -u | tr '\n' ':')
+
+# 3) تهيئة مجلد البيانات وتشغيل السيرفر على بورت 3307
+mkdir -p /tmp/mysqldata /tmp/mysqlrun/files
+/tmp/mysqlroot/usr/sbin/mysqld --no-defaults --initialize-insecure \
+  --basedir=/tmp/mysqlroot/usr --datadir=/tmp/mysqldata --lc-messages-dir=/tmp/mysqlroot/usr/share/mysql
+/tmp/mysqlroot/usr/sbin/mysqld --no-defaults --basedir=/tmp/mysqlroot/usr --datadir=/tmp/mysqldata \
+  --lc-messages-dir=/tmp/mysqlroot/usr/share/mysql --socket=/tmp/mysqlrun/mysql.sock --port=3307 \
+  --bind-address=127.0.0.1 --mysqlx=0 --secure-file-priv=/tmp/mysqlrun/files --tmpdir=/tmp/mysqlrun &
+
+# 4) اعمل قاعدة البيانات وشغّل المشروع
+php -r 'new PDO("mysql:unix_socket=/tmp/mysqlrun/mysql.sock","root","")->exec("CREATE DATABASE dawaa_db CHARACTER SET utf8mb4")';
+export DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3307 DB_DATABASE=dawaa_db DB_USERNAME=root DB_PASSWORD=
+php artisan migrate:fresh --seed
+php artisan serve --host=127.0.0.1 --port=8123
+```
 
 ## بيئة التحقق
 
 - PHP 8.4.8، Laravel 12، MySQL 8.0.46 (mysqld من حزمة Ubuntu jammy على datadir في `/tmp`).
 - `php artisan migrate:fresh --seed` بيشتغل على MySQL من غير أخطاء، وبيزرع 8 مستخدمين و12 دواء و3 طلبات ووصفتين.
-- `php artisan test` على MySQL: 17 اختبار ناجح (93 assertion).
+- `php artisan test` على MySQL: 23 اختبار ناجح (113 assertion).
 - كل الصفحات الـ23 اتفتحت على MySQL من غير صور مكسورة (اتفحصت آلياً في المتصفح).
 - الدفع مجرد اختيار (كاش/أونلاين) ولا يوجد تحصيل حقيقي، ولا تكامل خرائط أو SMS.

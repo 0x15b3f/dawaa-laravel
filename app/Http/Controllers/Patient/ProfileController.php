@@ -13,7 +13,11 @@ class ProfileController extends Controller
     {
         $user = $request->user()->load(['patientProfile', 'addresses']);
 
-        return view('pages.patient-profile', ['user' => $user]);
+        return view('pages.patient-profile', [
+            'user' => $user,
+            'profile' => $user->patientProfile,
+            'prescriptionsCount' => $user->prescriptionsAsPatient()->whereIn('status', ['sent', 'review', 'ready'])->count(),
+        ]);
     }
 
     public function update(Request $request)

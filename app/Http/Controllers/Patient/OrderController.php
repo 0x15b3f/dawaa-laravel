@@ -130,7 +130,7 @@ class OrderController extends Controller
     public function show(Request $request, Order $order)
     {
         abort_unless($order->patient_id === $request->user()->id, 403);
-        $order->load(['pharmacy', 'items', 'history']);
+        $order->load(['pharmacy', 'items.medicine', 'history']);
 
         return view('pages.patient-order-details', ['order' => $order]);
     }

@@ -167,3 +167,25 @@ php artisan serve --host=127.0.0.1 --port=8123
 - `php artisan test` على MySQL: 23 اختبار ناجح (113 assertion).
 - كل الصفحات الـ23 اتفتحت على MySQL من غير صور مكسورة (اتفحصت آلياً في المتصفح).
 - الدفع مجرد اختيار (كاش/أونلاين) ولا يوجد تحصيل حقيقي، ولا تكامل خرائط أو SMS.
+
+## قاعدة البيانات داخل الريبو
+
+- `database/dawaa_db.sql` — نسخة كاملة من قاعدة البيانات (كل الجداول + البيانات الجاهزة)، متاخدة بـ mysqldump من MySQL 8.
+- `database/seeded-database.sqlite` — نفس البيانات كملف SQLite جاهز للاستخدام فورًا.
+
+### استيراد على MySQL
+
+```bash
+mysql -u root -p -e "CREATE DATABASE dawaa_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -p dawaa_db < database/dawaa_db.sql
+```
+
+بعدها في `.env`: `DB_CONNECTION=mysql` و `DB_DATABASE=dawaa_db`.
+
+### تشغيل فوري على SQLite
+
+```bash
+cp database/seeded-database.sqlite database/database.sqlite
+```
+
+وفي `.env`: `DB_CONNECTION=sqlite` و `DB_DATABASE` مساره المطلق.

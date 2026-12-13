@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="shell-type" content="web_standard">
 <title>@yield('title', 'دوائي | رعاية صحية في متناول يدك')</title>
+<link rel="icon" href="{{ asset('assets/logo/favicon.svg') }}" type="image/svg+xml">
+<link rel="icon" href="{{ asset('assets/logo/favicon-32.png') }}" sizes="32x32" type="image/png">
+<link rel="icon" href="{{ asset('assets/logo/favicon-192.png') }}" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="{{ asset('assets/logo/apple-touch-icon.png') }}">
+<meta name="theme-color" content="#93000b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">

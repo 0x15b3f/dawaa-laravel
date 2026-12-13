@@ -19,12 +19,10 @@
 <!-- شارة الاعتماد الطبية العلوية -->
 <div class="flex items-center justify-between mb-8">
 <div class="flex items-center gap-3">
-<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shadow-sm">
-<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">local_pharmacy</span>
-</div>
+
 <div class="flex flex-col">
 <div class="flex items-center gap-1.5">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">دوائي</span>
+<img src="{{ asset('assets/logo/dawaa-wordmark.svg') }}" alt="دوائي" class="h-8 w-auto shrink-0" />
 <span class="text-primary text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary-fixed-dim/40 leading-none">PRO</span>
 </div>
 <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">بوابة الصيدليات المعتمدة</span>

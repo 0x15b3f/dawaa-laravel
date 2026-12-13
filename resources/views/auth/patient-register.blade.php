@@ -116,9 +116,7 @@
 <div class="w-full max-w-lg bg-surface-container-lowest rounded-2xl shadow-xl p-space-md sm:p-space-xl transition-all duration-300">
 <!-- Brand Header -->
 <div class="flex flex-col items-center text-center mb-space-lg">
-<div class="w-20 h-20 mb-space-md rounded-2xl bg-surface-container-low flex items-center justify-center p-space-xs shadow-sm">
-<img alt="شعار دوائي" class="w-full h-full object-contain" src="{{ asset('assets/dawaa-logo.svg') }}"/>
-</div>
+<img src="{{ asset('assets/logo/dawaa-wordmark.svg') }}" alt="دوائي" class="h-12 w-auto mb-space-sm" />
 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container/40 text-primary font-label-md text-label-md mb-space-xs">
 <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
 <span>منصة الرعاية الدوائية الموثوقة</span>

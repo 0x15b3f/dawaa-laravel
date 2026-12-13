@@ -114,11 +114,9 @@
 <div class="w-full max-w-[480px] bg-surface-container-lowest rounded-xl shadow-xl shadow-on-surface/5 p-space-lg md:p-space-xl flex flex-col relative z-10">
 <!-- Brand Identity Header -->
 <div class="flex flex-col items-center text-center mb-space-lg">
-<div class="relative w-16 h-16 rounded-xl bg-surface-container-low flex items-center justify-center p-space-xs shadow-sm mb-space-sm">
-<img alt="شعار دوائي" class="w-full h-full object-contain" src="{{ asset('assets/dawaa-logo.svg') }}"/>
-</div>
+<img src="{{ asset('assets/logo/dawaa-wordmark.svg') }}" alt="دوائي" class="h-12 w-auto mb-space-sm" />
 <div class="flex items-center gap-space-xs mb-space-xs">
-<span class="font-headline-md text-headline-md text-on-surface tracking-tight">دوائي</span>
+
 <span class="font-label-md text-label-md text-primary bg-primary-fixed/30 px-space-xs py-0.5 rounded-full">Dawaa'i</span>
 </div>
 <h1 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">مرحباً بعودتك</h1>

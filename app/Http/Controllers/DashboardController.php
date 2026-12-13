@@ -18,7 +18,11 @@ class DashboardController extends Controller
             return redirect()->route(auth()->user()->homeRoute());
         }
 
-        return view('pages.index');
+        $pharmacies = Pharmacy::where('is_open', true)->orderByDesc('rating')->take(3)->get();
+
+        return view('pages.landing', [
+            'pharmacies' => $pharmacies,
+        ]);
     }
 
     public function patientHome(Request $request)

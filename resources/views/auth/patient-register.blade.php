@@ -149,7 +149,7 @@
 <div class="flex flex-col gap-1 text-right">
 <label class="font-label-lg text-label-lg text-on-surface" for="phone">رقم الهاتف</label>
 <div class="relative flex items-center bg-surface-container-low rounded-xl px-4 h-12 focus-within:bg-surface-container-lowest focus-within:ring-2 focus-within:ring-primary-container/20 transition-all">
-<input class="w-full bg-transparent border-none outline-none font-body-md text-body-md text-on-surface text-right" id="phone" name="phone" type="tel" value="{{ old('phone') }}" placeholder="01012345678" pattern="01[0125][0-9]{{8}}" maxlength="11" inputmode="numeric" required>
+<input class="w-full bg-transparent border-none outline-none font-body-md text-body-md text-on-surface text-right" id="phone" name="phone" type="tel" value="{{ old('phone') }}" placeholder="01012345678" pattern="01[0125][0-9]{8}" maxlength="11" inputmode="numeric" title="أدخل رقم موبايل مصري من 11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015" required>
 </div>
 </div>
 <div class="flex flex-col gap-1 text-right">
@@ -316,5 +316,26 @@
     e.preventDefault();
     showAlert('جاري توجيهك إلى شاشة تسجيل الدخول...', true);
   }
-</script></main>
+</script>
+<script>
+  // يقبل رقم الموبايل بالأرقام العربية/الفارسية ويحذف المسافات والرموز أثناء الكتابة
+  (function () {
+    var field = document.getElementById('phone');
+    if (!field) return;
+    var map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
+               '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+    field.addEventListener('input', function () {
+      var before = field.value;
+      var caret = field.selectionStart === null ? before.length : field.selectionStart;
+      var digitsBeforeCaret = before.slice(0, caret).replace(/[^0-9\u0660-\u0669\u06F0-\u06F9]/g, '').length;
+      var cleaned = before.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (ch) { return map[ch]; })
+                          .replace(/[^0-9]/g, '');
+      if (cleaned === before) return;
+      field.value = cleaned;
+      var pos = Math.min(digitsBeforeCaret, cleaned.length);
+      field.setSelectionRange(pos, pos);
+    });
+  })();
+</script>
+</main>
 @endsection

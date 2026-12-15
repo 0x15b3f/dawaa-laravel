@@ -26,7 +26,9 @@
 <div class="fixed top-24 left-1/2 -translate-x-1/2 z-[60] max-w-[560px] w-[92%] rounded-xl border border-rose-200 bg-rose-50 text-rose-800 px-4 py-3 shadow-lg text-center font-label-lg" role="alert">{{ session('error') }}</div>
 @endif
 @yield('content')
+@auth
 <form id="dw-logout-form" method="POST" action="{{ url('/logout') }}" hidden>@csrf</form>
+@endauth
 @stack('scripts')
 </body>
 </html>

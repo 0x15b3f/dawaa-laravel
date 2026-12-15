@@ -27,7 +27,7 @@
 <!-- System Identification & Heading -->
 <div class="mt-space-xs">
 <div class="flex items-center justify-center gap-2 mb-1">
-<span class="font-headline-md text-headline-md text-primary font-bold">دوائي</span>
+<img src="{{ asset('assets/logo/dawaa-wordmark.svg') }}" alt="دوائي" class="h-8 w-auto shrink-0" />
 <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
 <span class="font-label-md text-label-md text-on-surface-variant tracking-wider uppercase">Dawaa'i Pro</span>
 </div>
